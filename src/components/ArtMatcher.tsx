@@ -118,15 +118,15 @@ export const ArtMatcher: React.FC<ArtMatcherProps> = ({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
       {/* Left: Upload Surface */}
-      <div className="lg:col-span-5 flex flex-col justify-between bg-[#F5F1E9] border border-[#E3DACB] p-6 sm:p-8">
+      <div className="lg:col-span-5 flex flex-col justify-between bg-[#F5F1E9] border border-[#D8C7AE] p-6 sm:p-8">
         <div>
-          <p className="text-xs font-medium tracking-[0.12em] text-[#57534E] mb-2">
+          <p className="text-xs font-medium tracking-[0.12em] text-[#5B554D] mb-2">
             Visual Style Discovery
           </p>
-          <h3 className="font-display text-2xl sm:text-3xl font-medium text-[#20201E] mb-3">
+          <h3 className="font-atelier text-2xl sm:text-3xl font-medium text-[#20201E] mb-3">
             Upload a Photo or Sketch
           </h3>
-          <p className="text-sm text-[#57534E] leading-relaxed mb-6">
+          <p className="text-sm text-[#5B554D] leading-relaxed mb-6">
             Upload any painting, notebook sketch, or interior photograph — or send your stroke study
             from the canvas above — to discover matching Painting Cave artists, styles, and
             upcoming workshops.
@@ -143,7 +143,7 @@ export const ArtMatcher: React.FC<ArtMatcherProps> = ({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="w-full aspect-[4/3] border border-dashed border-[#B69A69] bg-[#FBF9F5] hover:bg-[#F1ECE3] transition-colors flex flex-col items-center justify-center p-4 overflow-hidden cursor-pointer"
+            className="w-full aspect-[4/3] border border-dashed border-[#B69A69] bg-[#F5F1E9] hover:bg-[#ECE5D9] transition-colors flex flex-col items-center justify-center p-4 overflow-hidden cursor-pointer"
           >
             {previewUrl ? (
               <img
@@ -157,7 +157,7 @@ export const ArtMatcher: React.FC<ArtMatcherProps> = ({
                 <span className="block text-sm font-semibold text-[#20201E]">
                   Choose Image or Sketch
                 </span>
-                <span className="block text-xs text-[#57534E]">
+                <span className="block text-xs text-[#5B554D]">
                   PNG, JPEG, or WebP · Max 4.5 MB
                 </span>
               </div>
@@ -187,24 +187,24 @@ export const ArtMatcher: React.FC<ArtMatcherProps> = ({
       </div>
 
       {/* Right: Curatorial Analysis Output */}
-      <div className="lg:col-span-7 border border-[#E3DACB] bg-[#FBF9F5] p-6 sm:p-8 flex flex-col justify-center">
+      <div className="lg:col-span-7 border border-[#D8C7AE] bg-[#F5F1E9] p-6 sm:p-8 flex flex-col justify-center">
         {loading ? (
           <div className="py-16 text-center space-y-3">
             <Loader2 size={28} className="mx-auto animate-spin text-[#713B42]" />
-            <p className="font-display text-xl text-[#20201E]">Reading brushstroke, tone &amp; palette...</p>
-            <p className="text-xs text-[#57534E]">Matching visual character to Painting Cave studios.</p>
+            <p className="font-atelier text-xl text-[#20201E]">Reading brushstroke, tone &amp; palette...</p>
+            <p className="text-xs text-[#5B554D]">Matching visual character to Painting Cave studios.</p>
           </div>
         ) : error ? (
           <div className="py-10 px-4 border border-[#B96D51]/40 bg-[#FBECE6]/50 space-y-2">
             <p className="text-sm font-semibold text-[#713B42]">Analysis Unavailable</p>
-            <p className="text-sm text-[#57534E] leading-relaxed">{error}</p>
+            <p className="text-sm text-[#5B554D] leading-relaxed">{error}</p>
           </div>
         ) : !result ? (
           <div className="py-12 space-y-4 max-w-md">
             <p className="font-atelier italic text-3xl text-[#20201E]">
               Every line carries a studio lineage.
             </p>
-            <p className="text-sm text-[#57534E] leading-relaxed">
+            <p className="text-sm text-[#5B554D] leading-relaxed">
               Once you upload an artwork or paint on the canvas above, our curator analysis will
               surface its dominant palette, estimated medium, composition notes, matching artists,
               and recommended upcoming workshops.
@@ -212,12 +212,12 @@ export const ArtMatcher: React.FC<ArtMatcherProps> = ({
           </div>
         ) : (
           <div className="space-y-6">
-            <div className="pb-5 border-b border-[#E3DACB]">
-              <p className="text-xs text-[#57534E] mb-1">
+            <div className="pb-5 border-b border-[#D8C7AE]">
+              <p className="text-xs text-[#5B554D] mb-1">
                 {result.mediumEstimate} · {result.skillLevel}
               </p>
-              <h4 className="font-display text-3xl text-[#20201E] mb-2">{result.artStyle}</h4>
-              <p className="text-sm text-[#57534E] leading-relaxed">{result.compositionNotes}</p>
+              <h4 className="font-atelier text-3xl text-[#20201E] mb-2">{result.artStyle}</h4>
+              <p className="text-sm text-[#5B554D] leading-relaxed">{result.compositionNotes}</p>
             </div>
 
             {result.dominantPalette.length > 0 && (
@@ -227,12 +227,12 @@ export const ArtMatcher: React.FC<ArtMatcherProps> = ({
                   {result.dominantPalette.slice(0, 4).map((sw) => (
                     <div key={`${sw.name}-${sw.hex}`} className="flex items-center gap-2 text-xs">
                       <span
-                        className="w-6 h-6 border border-[#D6CEBE] shrink-0"
+                        className="w-6 h-6 border border-[#D8C7AE] shrink-0"
                         style={{ backgroundColor: sw.hex }}
                       />
                       <div>
                         <span className="block text-[#20201E] font-medium">{sw.name}</span>
-                        <span className="font-mono text-[11px] text-[#57534E]">{sw.hex}</span>
+                        <span className="font-mono text-[11px] text-[#5B554D]">{sw.hex}</span>
                       </div>
                     </div>
                   ))}
@@ -240,13 +240,13 @@ export const ArtMatcher: React.FC<ArtMatcherProps> = ({
               </div>
             )}
 
-            <div className="p-4 bg-[#F5F1E9] border border-[#E3DACB] text-xs text-[#20201E] leading-relaxed">
+            <div className="p-4 bg-[#F5F1E9] border border-[#D8C7AE] text-xs text-[#20201E] leading-relaxed">
               <span className="font-semibold">Curator Note: </span>
               {result.encouragingFeedback}
             </div>
 
             {result.matchedCategories.length > 0 && (
-              <div className="text-xs text-[#57534E]">
+              <div className="text-xs text-[#5B554D]">
                 <span className="font-semibold text-[#20201E]">Related Disciplines: </span>
                 {result.matchedCategories.join(' · ')}
               </div>
@@ -261,11 +261,11 @@ export const ArtMatcher: React.FC<ArtMatcherProps> = ({
                     key={m.id}
                     type="button"
                     onClick={() => navigate({ page: 'artist-detail', slug: artist.slug })}
-                    className="text-left p-4 border border-[#E3DACB] hover:border-[#713B42] transition-colors cursor-pointer bg-[#F5F1E9]/40"
+                    className="text-left p-4 border border-[#D8C7AE] hover:border-[#713B42] transition-colors cursor-pointer bg-[#F5F1E9]/40"
                   >
                     <p className="text-[11px] text-[#713B42] font-semibold mb-1">Matching Artist</p>
-                    <p className="font-display text-lg text-[#20201E]">{artist.name}</p>
-                    <p className="text-xs text-[#57534E] mt-1 line-clamp-2">{m.reason}</p>
+                    <p className="font-atelier text-lg text-[#20201E]">{artist.name}</p>
+                    <p className="text-xs text-[#5B554D] mt-1 line-clamp-2">{m.reason}</p>
                     <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#20201E]">
                       View Portfolio <ArrowRight size={12} />
                     </span>
@@ -281,11 +281,11 @@ export const ArtMatcher: React.FC<ArtMatcherProps> = ({
                     key={m.id}
                     type="button"
                     onClick={() => navigate({ page: 'workshop-detail', id: ws.id })}
-                    className="text-left p-4 border border-[#E3DACB] hover:border-[#713B42] transition-colors cursor-pointer bg-[#F5F1E9]/40"
+                    className="text-left p-4 border border-[#D8C7AE] hover:border-[#713B42] transition-colors cursor-pointer bg-[#F5F1E9]/40"
                   >
                     <p className="text-[11px] text-[#929B85] font-semibold mb-1">Recommended Workshop</p>
-                    <p className="font-display text-lg text-[#20201E]">{ws.title}</p>
-                    <p className="text-xs text-[#57534E] mt-1 line-clamp-2">{m.reason}</p>
+                    <p className="font-atelier text-lg text-[#20201E]">{ws.title}</p>
+                    <p className="text-xs text-[#5B554D] mt-1 line-clamp-2">{m.reason}</p>
                     <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#20201E]">
                       View Workshop <ArrowRight size={12} />
                     </span>

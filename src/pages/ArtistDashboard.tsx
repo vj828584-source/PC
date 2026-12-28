@@ -88,9 +88,9 @@ export const ArtistDashboard: React.FC<{
   if (!user) {
     return (
       <div className="max-w-[640px] mx-auto px-5 py-20 text-center space-y-4">
-        <h1 className="font-display text-3xl text-[#1C1917]">Artist Studio Sign In</h1>
-        <p className="text-sm text-[#57534E]">Sign in with Google to manage your portfolio, artworks, and workshops.</p>
-        <button onClick={() => navigate({ page: 'auth' })} className="px-6 py-3 bg-[#1C1917] text-[#FBF9F5] text-sm font-semibold cursor-pointer">
+        <h1 className="font-atelier text-3xl text-[#20201E]">Artist Studio Sign In</h1>
+        <p className="text-sm text-[#5B554D]">Sign in with Google to manage your portfolio, artworks, and workshops.</p>
+        <button onClick={() => navigate({ page: 'auth' })} className="px-6 py-3 bg-[#20201E] text-[#F5F1E9] text-sm font-semibold cursor-pointer">
           Sign In
         </button>
       </div>
@@ -217,14 +217,14 @@ export const ArtistDashboard: React.FC<{
 
   return (
     <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-12">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#E3DACB] mb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#D8C7AE] mb-8">
         <div>
-          <p className="text-xs text-[#57534E] mb-1">
+          <p className="text-xs text-[#5B554D] mb-1">
             {myArtist
               ? `Portfolio status: ${myArtist.status}${myArtist.verified ? ' · Verified' : ''}`
               : 'Not yet registered as an artist'}
           </p>
-          <h1 className="font-display text-3xl sm:text-4xl font-medium text-[#1C1917]">
+          <h1 className="font-atelier text-3xl sm:text-4xl font-medium text-[#20201E]">
             Artist Studio Dashboard
           </h1>
         </div>
@@ -232,14 +232,14 @@ export const ArtistDashboard: React.FC<{
           {!myArtist ? (
             <button
               onClick={() => navigate({ page: 'artist-register' })}
-              className="px-5 py-2.5 bg-[#1C1917] text-[#FBF9F5] text-xs font-semibold cursor-pointer"
+              className="px-5 py-2.5 bg-[#20201E] text-[#F5F1E9] text-xs font-semibold cursor-pointer"
             >
               Complete Artist Registration
             </button>
           ) : (
             <button
               onClick={() => navigate({ page: 'artist-detail', slug: myArtist.slug })}
-              className="px-5 py-2.5 border border-[#1C1917] text-xs font-semibold cursor-pointer"
+              className="px-5 py-2.5 border border-[#20201E] text-xs font-semibold cursor-pointer"
             >
               View Public Portfolio
             </button>
@@ -247,20 +247,20 @@ export const ArtistDashboard: React.FC<{
         </div>
       </div>
 
-      <div className="flex gap-1 mb-8 border-b border-[#E3DACB] pb-4">
-        <button onClick={() => setTab('overview')} className={`px-4 py-2 text-xs font-medium cursor-pointer ${tab === 'overview' ? 'bg-[#1C1917] text-[#FBF9F5]' : 'text-[#57534E]'}`}>
+      <div className="flex gap-1 mb-8 border-b border-[#D8C7AE] pb-4">
+        <button onClick={() => setTab('overview')} className={`px-4 py-2 text-xs font-medium cursor-pointer ${tab === 'overview' ? 'bg-[#20201E] text-[#F5F1E9]' : 'text-[#5B554D]'}`}>
           Studio Overview
         </button>
-        <button onClick={() => setTab('artwork')} className={`px-4 py-2 text-xs font-medium inline-flex items-center gap-1 cursor-pointer ${tab === 'artwork' ? 'bg-[#1C1917] text-[#FBF9F5]' : 'text-[#57534E]'}`}>
+        <button onClick={() => setTab('artwork')} className={`px-4 py-2 text-xs font-medium inline-flex items-center gap-1 cursor-pointer ${tab === 'artwork' ? 'bg-[#20201E] text-[#F5F1E9]' : 'text-[#5B554D]'}`}>
           <Plus size={13} /> Upload Artwork
         </button>
-        <button onClick={() => setTab('workshop')} className={`px-4 py-2 text-xs font-medium inline-flex items-center gap-1 cursor-pointer ${tab === 'workshop' ? 'bg-[#1C1917] text-[#FBF9F5]' : 'text-[#57534E]'}`}>
+        <button onClick={() => setTab('workshop')} className={`px-4 py-2 text-xs font-medium inline-flex items-center gap-1 cursor-pointer ${tab === 'workshop' ? 'bg-[#20201E] text-[#F5F1E9]' : 'text-[#5B554D]'}`}>
           <Plus size={13} /> Propose Workshop
         </button>
       </div>
 
       {statusMsg && (
-        <div className="mb-6 p-4 bg-[#E8F1EC] border border-[#165B45]/30 text-xs font-medium text-[#165B45] flex items-center gap-2">
+        <div className="mb-6 p-4 bg-[#EAEDE6] border border-[#4E5B47]/30 text-xs font-medium text-[#4E5B47] flex items-center gap-2">
           <CheckCircle2 size={15} />
           <span>{statusMsg}</span>
         </div>
@@ -269,31 +269,31 @@ export const ArtistDashboard: React.FC<{
       {tab === 'overview' && (
         <div className="space-y-10">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <div className="p-6 border border-[#E3DACB] bg-[#FBF9F5]">
-              <p className="text-xs text-[#57534E]">Uploaded Artworks</p>
-              <p className="font-display text-3xl text-[#1C1917] tabular-nums mt-1">{myWorks.length}</p>
+            <div className="p-6 border border-[#D8C7AE] bg-[#F5F1E9]">
+              <p className="text-xs text-[#5B554D]">Uploaded Artworks</p>
+              <p className="font-atelier text-3xl text-[#20201E] tabular-nums mt-1">{myWorks.length}</p>
             </div>
-            <div className="p-6 border border-[#E3DACB] bg-[#FBF9F5]">
-              <p className="text-xs text-[#57534E]">Workshop Proposals</p>
-              <p className="font-display text-3xl text-[#1C1917] tabular-nums mt-1">{myWorkshops.length}</p>
+            <div className="p-6 border border-[#D8C7AE] bg-[#F5F1E9]">
+              <p className="text-xs text-[#5B554D]">Workshop Proposals</p>
+              <p className="font-atelier text-3xl text-[#20201E] tabular-nums mt-1">{myWorkshops.length}</p>
             </div>
-            <div className="p-6 border border-[#E3DACB] bg-[#FBF9F5]">
-              <p className="text-xs text-[#57534E]">Workshop Bookings</p>
-              <p className="font-display text-3xl text-[#165B45] tabular-nums mt-1">{incomingBookings.length}</p>
+            <div className="p-6 border border-[#D8C7AE] bg-[#F5F1E9]">
+              <p className="text-xs text-[#5B554D]">Workshop Bookings</p>
+              <p className="font-atelier text-3xl text-[#4E5B47] tabular-nums mt-1">{incomingBookings.length}</p>
             </div>
           </div>
 
           <div>
-            <h2 className="font-display text-2xl text-[#1C1917] mb-4">Your Artworks</h2>
+            <h2 className="font-atelier text-2xl text-[#20201E] mb-4">Your Artworks</h2>
             {myWorks.length === 0 ? (
-              <p className="text-sm text-[#57534E]">No artworks uploaded yet.</p>
+              <p className="text-sm text-[#5B554D]">No artworks uploaded yet.</p>
             ) : (
-              <div className="divide-y divide-[#E3DACB] border border-[#E3DACB] bg-[#FBF9F5]">
+              <div className="divide-y divide-[#D8C7AE] border border-[#D8C7AE] bg-[#F5F1E9]">
                 {myWorks.map((w) => (
                   <div key={w.id} className="p-4 flex items-center justify-between gap-4 text-sm">
                     <div>
-                      <p className="font-medium text-[#1C1917]">{w.title}</p>
-                      <p className="text-xs text-[#57534E]">{w.category} · {w.dimensions} · Status: {w.status}</p>
+                      <p className="font-medium text-[#20201E]">{w.title}</p>
+                      <p className="text-xs text-[#5B554D]">{w.category} · {w.dimensions} · Status: {w.status}</p>
                     </div>
                     <span className="font-mono text-xs tabular-nums">{formatMoney(w.price, w.currency)}</span>
                   </div>
@@ -305,23 +305,23 @@ export const ArtistDashboard: React.FC<{
       )}
 
       {tab === 'artwork' && (
-        <form onSubmit={handleAddArtwork} className="max-w-2xl space-y-4 bg-[#F1ECE3] border border-[#D6CEBE] p-8">
-          <h2 className="font-display text-2xl text-[#1C1917]">Publish Artwork to Gallery</h2>
+        <form onSubmit={handleAddArtwork} className="max-w-2xl space-y-4 bg-[#ECE5D9] border border-[#D8C7AE] p-8">
+          <h2 className="font-atelier text-2xl text-[#20201E]">Publish Artwork to Gallery</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input required value={artTitle} onChange={(e) => setArtTitle(e.target.value)} placeholder="Artwork Title *" className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
-            <select value={artCat} onChange={(e) => setArtCat(e.target.value)} className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm">
+            <input required value={artTitle} onChange={(e) => setArtTitle(e.target.value)} placeholder="Artwork Title *" className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+            <select value={artCat} onChange={(e) => setArtCat(e.target.value)} className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm">
               {GALLERY_CATEGORIES.filter((c) => c !== 'All').map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
-            <input required value={artMedium} onChange={(e) => setArtMedium(e.target.value)} placeholder="Medium *" className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
-            <input required value={artDim} onChange={(e) => setArtDim(e.target.value)} placeholder="Dimensions (e.g. 60×45 cm) *" className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
-            <input required type="number" min={0} value={artPrice} onChange={(e) => setArtPrice(Number(e.target.value))} placeholder="Price" className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm tabular-nums" />
-            <select value={artCurrency} onChange={(e) => setArtCurrency(e.target.value as Currency)} className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm">
+            <input required value={artMedium} onChange={(e) => setArtMedium(e.target.value)} placeholder="Medium *" className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+            <input required value={artDim} onChange={(e) => setArtDim(e.target.value)} placeholder="Dimensions (e.g. 60×45 cm) *" className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+            <input required type="number" min={0} value={artPrice} onChange={(e) => setArtPrice(Number(e.target.value))} placeholder="Price" className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm tabular-nums" />
+            <select value={artCurrency} onChange={(e) => setArtCurrency(e.target.value as Currency)} className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm">
               <option value="USD">USD</option>
               <option value="INR">INR</option>
               <option value="EUR">EUR</option>
               <option value="GBP">GBP</option>
             </select>
-            <select value={artMotif} onChange={(e) => setArtMotif(e.target.value as ArtMotif)} className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm">
+            <select value={artMotif} onChange={(e) => setArtMotif(e.target.value as ArtMotif)} className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm">
               <option value="abstract-ochre">Abstract Ochre Preview</option>
               <option value="cave-horizon">Cave Horizon Preview</option>
               <option value="botanical-wash">Botanical Wash Preview</option>
@@ -329,7 +329,7 @@ export const ArtistDashboard: React.FC<{
               <option value="charcoal-study">Charcoal Study Preview</option>
               <option value="resin-geode">Resin Geode Preview</option>
             </select>
-            <select value={artPalette} onChange={(e) => setArtPalette(e.target.value as PaletteKey)} className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm">
+            <select value={artPalette} onChange={(e) => setArtPalette(e.target.value as PaletteKey)} className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm">
               <option value="cave-gold">Cave Gold</option>
               <option value="cerulean">Cerulean</option>
               <option value="vermilion">Vermilion</option>
@@ -338,44 +338,44 @@ export const ArtistDashboard: React.FC<{
               <option value="amber-dusk">Amber Dusk</option>
             </select>
           </div>
-          <input type="url" value={artUrl} onChange={(e) => setArtUrl(e.target.value)} placeholder="Optional HTTPS Artwork Image URL" className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
-          <textarea required rows={3} value={artDesc} onChange={(e) => setArtDesc(e.target.value)} placeholder="Describe the piece, inspiration, and finish..." className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
-          <button type="submit" className="px-6 py-3 bg-[#1C1917] text-[#FBF9F5] text-xs font-semibold cursor-pointer">
+          <input type="url" value={artUrl} onChange={(e) => setArtUrl(e.target.value)} placeholder="Optional HTTPS Artwork Image URL" className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+          <textarea required rows={3} value={artDesc} onChange={(e) => setArtDesc(e.target.value)} placeholder="Describe the piece, inspiration, and finish..." className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+          <button type="submit" className="px-6 py-3 bg-[#20201E] text-[#F5F1E9] text-xs font-semibold cursor-pointer">
             Submit Artwork
           </button>
         </form>
       )}
 
       {tab === 'workshop' && (
-        <form onSubmit={handleProposeWorkshop} className="max-w-2xl space-y-4 bg-[#F1ECE3] border border-[#D6CEBE] p-8">
-          <h2 className="font-display text-2xl text-[#1C1917]">Create Workshop Proposal</h2>
+        <form onSubmit={handleProposeWorkshop} className="max-w-2xl space-y-4 bg-[#ECE5D9] border border-[#D8C7AE] p-8">
+          <h2 className="font-atelier text-2xl text-[#20201E]">Create Workshop Proposal</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input required value={wsTitle} onChange={(e) => setWsTitle(e.target.value)} placeholder="Workshop Title *" className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
-            <select value={wsCat} onChange={(e) => setWsCat(e.target.value)} className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm">
+            <input required value={wsTitle} onChange={(e) => setWsTitle(e.target.value)} placeholder="Workshop Title *" className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+            <select value={wsCat} onChange={(e) => setWsCat(e.target.value)} className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm">
               {WORKSHOP_CATEGORIES.filter((c) => c !== 'All').map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
-            <input required type="date" value={wsDate} onChange={(e) => setWsDate(e.target.value)} className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
+            <input required type="date" value={wsDate} onChange={(e) => setWsDate(e.target.value)} className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
             <div className="flex gap-2">
-              <input required value={wsStart} onChange={(e) => setWsStart(e.target.value)} placeholder="10:30" className="w-1/2 px-3 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
-              <input required value={wsEnd} onChange={(e) => setWsEnd(e.target.value)} placeholder="13:00" className="w-1/2 px-3 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
+              <input required value={wsStart} onChange={(e) => setWsStart(e.target.value)} placeholder="10:30" className="w-1/2 px-3 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+              <input required value={wsEnd} onChange={(e) => setWsEnd(e.target.value)} placeholder="13:00" className="w-1/2 px-3 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
             </div>
-            <input required value={wsVenue} onChange={(e) => setWsVenue(e.target.value)} placeholder="City venue or Online *" className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
-            <select value={wsFormat} onChange={(e) => setWsFormat(e.target.value as 'online' | 'offline' | 'hybrid')} className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm">
+            <input required value={wsVenue} onChange={(e) => setWsVenue(e.target.value)} placeholder="City venue or Online *" className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+            <select value={wsFormat} onChange={(e) => setWsFormat(e.target.value as 'online' | 'offline' | 'hybrid')} className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm">
               <option value="online">Online</option>
               <option value="offline">Offline / Studio</option>
               <option value="hybrid">Hybrid</option>
             </select>
-            <input required type="number" min={0} value={wsPrice} onChange={(e) => setWsPrice(Number(e.target.value))} placeholder="Price" className="px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm tabular-nums" />
+            <input required type="number" min={0} value={wsPrice} onChange={(e) => setWsPrice(Number(e.target.value))} placeholder="Price" className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm tabular-nums" />
             <div className="flex gap-2">
-              <select value={wsCurrency} onChange={(e) => setWsCurrency(e.target.value as Currency)} className="w-1/2 px-3 py-2.5 bg-white border border-[#D6CEBE] text-sm">
+              <select value={wsCurrency} onChange={(e) => setWsCurrency(e.target.value as Currency)} className="w-1/2 px-3 py-2.5 bg-white border border-[#D8C7AE] text-sm">
                 <option value="INR">INR</option>
                 <option value="USD">USD</option>
               </select>
-              <input required type="number" min={1} max={500} value={wsCapacity} onChange={(e) => setWsCapacity(Number(e.target.value))} placeholder="Seats" className="w-1/2 px-3 py-2.5 bg-white border border-[#D6CEBE] text-sm tabular-nums" />
+              <input required type="number" min={1} max={500} value={wsCapacity} onChange={(e) => setWsCapacity(Number(e.target.value))} placeholder="Seats" className="w-1/2 px-3 py-2.5 bg-white border border-[#D8C7AE] text-sm tabular-nums" />
             </div>
           </div>
-          <textarea required rows={3} value={wsDesc} onChange={(e) => setWsDesc(e.target.value)} placeholder="Describe what students will paint and learn..." className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
-          <button type="submit" className="px-6 py-3 bg-[#1C1917] text-[#FBF9F5] text-xs font-semibold cursor-pointer">
+          <textarea required rows={3} value={wsDesc} onChange={(e) => setWsDesc(e.target.value)} placeholder="Describe what students will paint and learn..." className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+          <button type="submit" className="px-6 py-3 bg-[#20201E] text-[#F5F1E9] text-xs font-semibold cursor-pointer">
             Submit Workshop
           </button>
         </form>

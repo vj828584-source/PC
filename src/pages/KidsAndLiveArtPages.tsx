@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext';
 import type { ArtMotif, KidsEntryItem, PageRoute, PaletteKey } from '../lib/types';
 import { ArtCanvas } from '../components/ArtCanvas';
 import { CARICATURE_PACKAGES } from '../data/showcaseCatalog';
+import { CAVE_IMAGES } from '../data/imageLibrary';
 import { clampStr, makeDocId } from '../lib/validation';
 
 /* ---------------- KIDS CREATIVE WORLD ---------------- */
@@ -64,17 +65,17 @@ export const KidsWorldPage: React.FC<{
 
   return (
     <div>
-      <section className="bg-[#FDF6E3] border-b border-[#E3DACB] py-16">
+      <section className="bg-[#EFE8DA] border-b border-[#D8C7AE] py-16">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#165B45] mb-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#4E5B47] mb-3">
               <ShieldCheck size={16} />
               <span>Child-Safe · Guardian Managed · Moderated Gallery</span>
             </div>
-            <h1 className="font-display text-4xl sm:text-6xl font-medium text-[#1C1917] mb-4">
+            <h1 className="font-atelier text-4xl sm:text-6xl font-medium text-[#20201E] mb-4">
               Little Hands. Big Imagination.
             </h1>
-            <p className="text-base text-[#57534E] leading-relaxed max-w-xl mb-7">
+            <p className="text-base text-[#5B554D] leading-relaxed max-w-xl mb-7">
               Drawing classes, colourful painting adventures, weekend holiday camps, and friendly
               challenges built for young creators ages 4–15. No child contact info is ever stored or
               displayed publicly.
@@ -82,13 +83,13 @@ export const KidsWorldPage: React.FC<{
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => navigate({ page: 'workshops' })}
-                className="px-6 py-3 bg-[#165B45] text-[#FBF9F5] text-sm font-semibold cursor-pointer"
+                className="px-6 py-3 bg-[#4E5B47] text-[#F5F1E9] text-sm font-semibold cursor-pointer"
               >
                 Explore Kids Workshops
               </button>
               <button
                 onClick={() => navigate({ page: 'courses' })}
-                className="px-6 py-3 border border-[#165B45] text-[#165B45] text-sm font-semibold cursor-pointer"
+                className="px-6 py-3 border border-[#4E5B47] text-[#4E5B47] text-sm font-semibold cursor-pointer"
               >
                 Kids Online Courses
               </button>
@@ -102,17 +103,17 @@ export const KidsWorldPage: React.FC<{
 
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-7">
-          <h2 className="font-display text-3xl text-[#1C1917] mb-6">Moderated Young Makers Gallery</h2>
+          <h2 className="font-atelier text-3xl text-[#20201E] mb-6">Moderated Young Makers Gallery</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {kidsEntries.map((entry) => (
-              <div key={entry.id} className="border border-[#E3DACB] bg-[#FBF9F5]">
+              <div key={entry.id} className="border border-[#D8C7AE] bg-[#F5F1E9]">
                 <ArtCanvas motif={entry.artMotif} palette={entry.palette} alt={entry.title} aspectClass="aspect-[4/3]" />
                 <div className="p-5">
-                  <p className="text-xs text-[#165B45] mb-1">
+                  <p className="text-xs text-[#4E5B47] mb-1">
                     Ages {entry.ageBand} · {entry.isSample ? 'Showcase' : 'Guardian Approved'}
                   </p>
-                  <h3 className="font-display text-lg text-[#1C1917]">{entry.title}</h3>
-                  <p className="text-xs text-[#57534E] mt-1">
+                  <h3 className="font-atelier text-lg text-[#20201E]">{entry.title}</h3>
+                  <p className="text-xs text-[#5B554D] mt-1">
                     By {entry.childFirstName} · {entry.challengeName || 'Free Expression'}
                   </p>
                 </div>
@@ -122,20 +123,20 @@ export const KidsWorldPage: React.FC<{
         </div>
 
         <div className="lg:col-span-5">
-          <form onSubmit={handleSubmit} className="bg-[#F1ECE3] border border-[#D6CEBE] p-7 space-y-4">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#1C1917]">
-              <Sparkles size={15} className="text-[#C88A16]" />
+          <form onSubmit={handleSubmit} className="bg-[#ECE5D9] border border-[#D8C7AE] p-7 space-y-4">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#20201E]">
+              <Sparkles size={15} className="text-[#B69A69]" />
               <span>Parent / Guardian Submission</span>
             </div>
-            <h2 className="font-display text-2xl text-[#1C1917]">Submit to Creative Challenge</h2>
+            <h2 className="font-atelier text-2xl text-[#20201E]">Submit to Creative Challenge</h2>
             <div>
-              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Child First Name or Alias (no surname)</label>
-              <input required maxLength={40} value={childFirstName} onChange={(e) => setChildFirstName(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
+              <label className="block text-xs font-semibold text-[#20201E] mb-1">Child First Name or Alias (no surname)</label>
+              <input required maxLength={40} value={childFirstName} onChange={(e) => setChildFirstName(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#1C1917] mb-1">Age Band</label>
-                <select value={ageBand} onChange={(e) => setAgeBand(e.target.value as KidsEntryItem['ageBand'])} className="w-full px-3 py-2.5 bg-white border border-[#D6CEBE] text-sm">
+                <label className="block text-xs font-semibold text-[#20201E] mb-1">Age Band</label>
+                <select value={ageBand} onChange={(e) => setAgeBand(e.target.value as KidsEntryItem['ageBand'])} className="w-full px-3 py-2.5 bg-white border border-[#D8C7AE] text-sm">
                   <option value="4-6">4–6 yrs</option>
                   <option value="7-9">7–9 yrs</option>
                   <option value="10-12">10–12 yrs</option>
@@ -143,18 +144,18 @@ export const KidsWorldPage: React.FC<{
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#1C1917] mb-1">Challenge</label>
-                <input maxLength={120} value={challengeName} onChange={(e) => setChallengeName(e.target.value)} className="w-full px-3 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
+                <label className="block text-xs font-semibold text-[#20201E] mb-1">Challenge</label>
+                <input maxLength={120} value={challengeName} onChange={(e) => setChallengeName(e.target.value)} className="w-full px-3 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
               </div>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Artwork Title *</label>
-              <input required maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
+              <label className="block text-xs font-semibold text-[#20201E] mb-1">Artwork Title *</label>
+              <input required maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#1C1917] mb-1">Style Motif</label>
-                <select value={artMotif} onChange={(e) => setArtMotif(e.target.value as ArtMotif)} className="w-full px-3 py-2 bg-white border border-[#D6CEBE] text-xs">
+                <label className="block text-xs font-semibold text-[#20201E] mb-1">Style Motif</label>
+                <select value={artMotif} onChange={(e) => setArtMotif(e.target.value as ArtMotif)} className="w-full px-3 py-2 bg-white border border-[#D8C7AE] text-xs">
                   <option value="kids-constellation">Starry Sky</option>
                   <option value="cobalt-waves">River Waves</option>
                   <option value="botanical-wash">Garden Leaf</option>
@@ -162,8 +163,8 @@ export const KidsWorldPage: React.FC<{
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#1C1917] mb-1">Palette</label>
-                <select value={palette} onChange={(e) => setPalette(e.target.value as PaletteKey)} className="w-full px-3 py-2 bg-white border border-[#D6CEBE] text-xs">
+                <label className="block text-xs font-semibold text-[#20201E] mb-1">Palette</label>
+                <select value={palette} onChange={(e) => setPalette(e.target.value as PaletteKey)} className="w-full px-3 py-2 bg-white border border-[#D8C7AE] text-xs">
                   <option value="cerulean">Sky Blue</option>
                   <option value="cave-gold">Sunshine Gold</option>
                   <option value="forest">Forest Green</option>
@@ -171,7 +172,7 @@ export const KidsWorldPage: React.FC<{
                 </select>
               </div>
             </div>
-            <label className="flex items-start gap-2.5 text-xs text-[#1C1917] leading-relaxed cursor-pointer">
+            <label className="flex items-start gap-2.5 text-xs text-[#20201E] leading-relaxed cursor-pointer">
               <input
                 type="checkbox"
                 checked={parentalConsent}
@@ -183,11 +184,11 @@ export const KidsWorldPage: React.FC<{
                 first-name alias after admin moderation.
               </span>
             </label>
-            {msg && <p className="text-xs font-medium text-[#165B45]">{msg}</p>}
+            {msg && <p className="text-xs font-medium text-[#4E5B47]">{msg}</p>}
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 bg-[#165B45] text-[#FBF9F5] text-xs font-semibold cursor-pointer disabled:opacity-60"
+              className="w-full py-3 bg-[#4E5B47] text-[#F5F1E9] text-xs font-semibold cursor-pointer disabled:opacity-60"
             >
               {submitting ? 'Submitting...' : user ? 'Submit for Moderation' : 'Sign In as Parent / Guardian'}
             </button>
@@ -246,31 +247,40 @@ export const CaricaturesPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-14">
-      <div className="mb-12 pb-8 border-b border-[#E3DACB]">
-        <p className="text-xs font-medium tracking-[0.12em] text-[#57534E] mb-2">
-          Live Art Marketplace
-        </p>
-        <h1 className="font-display text-4xl sm:text-5xl font-medium text-[#1C1917] mb-3">
-          Caricatures &amp; Live Art Experiences
-        </h1>
-        <p className="text-sm sm:text-base text-[#57534E] max-w-2xl">
-          Book live caricature booths for weddings, corporate offsites, trade shows, birthday art
-          parties, or commission bespoke portraits and hand-drawn art gifts.
-        </p>
-      </div>
+    <div className="bg-[#F5F1E9] text-[#20201E]">
+      <section className="relative bg-[#20201E] text-[#F5F1E9] overflow-hidden">
+        <img
+          src={CAVE_IMAGES.liveSketching}
+          alt="Expressive ink brush-pen portrait sketch lying open on a warm walnut studio table"
+          className="absolute inset-0 w-full h-full object-cover opacity-35"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#20201E] via-[#20201E]/75 to-[#20201E]/45" />
+        <div className="relative max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B69A69] mb-3">
+            Live Art &amp; Bespoke Commissions
+          </p>
+          <h1 className="font-atelier text-4xl sm:text-6xl font-normal text-[#F5F1E9] mb-3">
+            Caricatures &amp; Creative Events
+          </h1>
+          <p className="text-sm sm:text-base text-[#D8C7AE] max-w-2xl leading-relaxed">
+            Book live caricature booths for weddings, corporate offsites, trade shows, birthday art
+            gatherings, or commission heirloom portraits and hand-drawn art gifts.
+          </p>
+        </div>
+      </section>
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14">
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
         {CARICATURE_PACKAGES.map((pkg) => (
-          <div key={pkg.id} className="border border-[#E3DACB] bg-[#FBF9F5] p-6 flex flex-col justify-between">
+          <div key={pkg.id} className="border border-[#D8C7AE] bg-[#F5F1E9] p-6 flex flex-col justify-between">
             <div>
               <ArtCanvas motif={pkg.motif} palette={pkg.palette} alt={pkg.title} aspectClass="aspect-[4/3]" className="mb-4" />
-              <h2 className="font-display text-xl text-[#1C1917] mb-1.5">{pkg.title}</h2>
-              <p className="text-xs text-[#57534E] mb-4">{pkg.subtitle}</p>
-              <ul className="space-y-1.5 text-xs text-[#1C1917] mb-4">
+              <h2 className="font-atelier text-xl text-[#20201E] mb-1.5">{pkg.title}</h2>
+              <p className="text-xs text-[#5B554D] mb-4">{pkg.subtitle}</p>
+              <ul className="space-y-1.5 text-xs text-[#20201E] mb-4">
                 {pkg.includes.map((inc) => (
                   <li key={inc} className="flex items-start gap-1.5">
-                    <CheckCircle2 size={13} className="text-[#165B45] mt-0.5 shrink-0" />
+                    <CheckCircle2 size={13} className="text-[#4E5B47] mt-0.5 shrink-0" />
                     <span>{inc}</span>
                   </li>
                 ))}
@@ -278,7 +288,7 @@ export const CaricaturesPage: React.FC = () => {
             </div>
             <button
               onClick={() => setServiceType(pkg.title)}
-              className="w-full py-2 border border-[#1C1917] text-xs font-semibold hover:bg-[#1C1917] hover:text-[#FBF9F5] transition-colors cursor-pointer"
+              className="w-full py-2 border border-[#20201E] text-xs font-semibold hover:bg-[#20201E] hover:text-[#F5F1E9] transition-colors cursor-pointer"
             >
               Select Package
             </button>
@@ -286,24 +296,24 @@ export const CaricaturesPage: React.FC = () => {
         ))}
       </div>
 
-      <div className="max-w-[780px] mx-auto bg-[#F1ECE3] border border-[#D6CEBE] p-8 sm:p-10">
-        <h2 className="font-display text-3xl text-[#1C1917] mb-2">Request a Custom Quote</h2>
-        <p className="text-sm text-[#57534E] mb-6">
+      <div className="max-w-[780px] mx-auto bg-[#ECE5D9] border border-[#D8C7AE] p-8 sm:p-10">
+        <h2 className="font-atelier text-3xl text-[#20201E] mb-2">Request a Custom Quote</h2>
+        <p className="text-sm text-[#5B554D] mb-6">
           Share your event date, venue city, and estimated guest count. Track responses inside your
           Customer Dashboard.
         </p>
 
         {doneId ? (
           <div className="py-8 text-center space-y-3">
-            <CheckCircle2 size={36} className="mx-auto text-[#165B45]" />
-            <h3 className="font-display text-2xl text-[#1C1917]">Quote Request Received</h3>
-            <p className="text-xs font-mono text-[#57534E]">Ref: {doneId}</p>
+            <CheckCircle2 size={36} className="mx-auto text-[#4E5B47]" />
+            <h3 className="font-atelier text-2xl text-[#20201E]">Quote Request Received</h3>
+            <p className="text-xs font-mono text-[#5B554D]">Ref: {doneId}</p>
           </div>
         ) : (
           <form onSubmit={handleQuote} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Service Category</label>
-              <select value={serviceType} onChange={(e) => setServiceType(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm">
+              <label className="block text-xs font-semibold text-[#20201E] mb-1">Service Category</label>
+              <select value={serviceType} onChange={(e) => setServiceType(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm">
                 {CARICATURE_PACKAGES.map((p) => (
                   <option key={p.id} value={p.title}>{p.title}</option>
                 ))}
@@ -312,48 +322,49 @@ export const CaricaturesPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Your Name *</label>
-              <input required value={name} onChange={(e) => setName(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
+              <label className="block text-xs font-semibold text-[#20201E] mb-1">Your Name *</label>
+              <input required value={name} onChange={(e) => setName(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Email *</label>
-              <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
+              <label className="block text-xs font-semibold text-[#20201E] mb-1">Email *</label>
+              <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Phone / WhatsApp</label>
-              <input value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
+              <label className="block text-xs font-semibold text-[#20201E] mb-1">Phone / WhatsApp</label>
+              <input value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Event Date</label>
-              <input type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
+              <label className="block text-xs font-semibold text-[#20201E] mb-1">Event Date</label>
+              <input type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1C1917] mb-1">City / Venue</label>
-              <input value={location} onChange={(e) => setLocation(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
+              <label className="block text-xs font-semibold text-[#20201E] mb-1">City / Venue</label>
+              <input value={location} onChange={(e) => setLocation(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Guest Count</label>
-              <input type="number" min={1} max={5000} value={guestCount} onChange={(e) => setGuestCount(Number(e.target.value))} className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm tabular-nums" />
+              <label className="block text-xs font-semibold text-[#20201E] mb-1">Guest Count</label>
+              <input type="number" min={1} max={5000} value={guestCount} onChange={(e) => setGuestCount(Number(e.target.value))} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm tabular-nums" />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Budget Range (optional)</label>
-              <input value={budgetRange} onChange={(e) => setBudgetRange(e.target.value)} placeholder="e.g. $500–$1,200 or ₹15,000–₹35,000" className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
+              <label className="block text-xs font-semibold text-[#20201E] mb-1">Budget Range (optional)</label>
+              <input value={budgetRange} onChange={(e) => setBudgetRange(e.target.value)} placeholder="e.g. $500–$1,200 or ₹15,000–₹35,000" className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-[#1C1917] mb-1">Event Details &amp; Custom Notes *</label>
-              <textarea required rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Tell us about theme, branding, duration, or framing preferences..." className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEBE] text-sm" />
+              <label className="block text-xs font-semibold text-[#20201E] mb-1">Event Details &amp; Custom Notes *</label>
+              <textarea required rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Tell us about theme, branding, duration, or framing preferences..." className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
             </div>
             <div className="sm:col-span-2">
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-8 py-3 bg-[#C2410C] text-[#FBF9F5] text-sm font-semibold hover:bg-[#9A3412] cursor-pointer disabled:opacity-60"
+                className="px-8 py-3 bg-[#B96D51] text-[#F5F1E9] text-sm font-semibold hover:bg-[#713B42] cursor-pointer disabled:opacity-60"
               >
                 {submitting ? 'Sending Quote Request...' : user ? 'Submit Quote Request' : 'Sign In with Google to Request'}
               </button>
             </div>
           </form>
         )}
+      </div>
       </div>
     </div>
   );

@@ -54,6 +54,7 @@ export interface ArtistProfile {
   introVideoUrl?: string;
   palette?: PaletteKey;
   artMotif?: ArtMotif;
+  imageUrl?: string;
   verified: boolean;
   status: 'pending' | 'approved' | 'rejected' | 'suspended';
   isSample?: boolean;
@@ -119,6 +120,7 @@ export interface WorkshopItem {
   cancellationPolicy?: string;
   artMotif?: ArtMotif;
   palette?: PaletteKey;
+  imageUrl?: string;
   status: 'pending' | 'published' | 'cancelled';
   isSample?: boolean;
   createdAt?: Timestamp;
@@ -160,6 +162,7 @@ export interface CourseItem {
   liveSchedule?: string;
   artMotif?: ArtMotif;
   palette?: PaletteKey;
+  imageUrl?: string;
   status: 'pending' | 'published' | 'archived';
   isSample?: boolean;
   createdAt?: Timestamp;
@@ -189,6 +192,7 @@ export interface KidsEntryItem {
   parentalConsent: boolean;
   artMotif: ArtMotif;
   palette: PaletteKey;
+  imageUrl?: string;
   status: 'pending' | 'approved' | 'rejected';
   isSample?: boolean;
   createdAt?: Timestamp;
@@ -268,7 +272,9 @@ export type PageRoute =
   | { page: 'courses' }
   | { page: 'course-detail'; id: string }
   | { page: 'kids' }
+  | { page: 'programs' }
   | { page: 'caricatures' }
+  | { page: 'events' }
   | { page: 'community' }
   | { page: 'about' }
   | { page: 'contact' }

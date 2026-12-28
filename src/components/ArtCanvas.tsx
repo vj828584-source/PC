@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import type { ArtMotif, PaletteKey } from '../lib/types';
+import { resolveArtworkImage } from '../data/imageLibrary';
 
 export const PALETTES: Record<PaletteKey, { bg: string; a: string; b: string; c: string; ink: string }> = {
-  'cave-gold': { bg: '#F7EEDC', a: '#D99B26', b: '#B45309', c: '#0E7490', ink: '#1C1917' },
-  cerulean: { bg: '#E6F2F5', a: '#0E7490', b: '#0369A1', c: '#D99B26', ink: '#0F2A35' },
-  vermilion: { bg: '#FBECE6', a: '#C2410C', b: '#EA580C', c: '#1E5A46', ink: '#2B1610' },
-  forest: { bg: '#E8F1EC', a: '#165B45', b: '#2F855A', c: '#C88A16', ink: '#13261F' },
-  charcoal: { bg: '#ECEAE4', a: '#292524', b: '#57534E', c: '#C88A16', ink: '#1C1917' },
-  'amber-dusk': { bg: '#F6E7DC', a: '#9A3412', b: '#D99B26', c: '#1E3A5F', ink: '#221814' },
+  'cave-gold': { bg: '#EFE8DA', a: '#B69A69', b: '#46382E', c: '#B96D51', ink: '#20201E' },
+  cerulean: { bg: '#ECE5D9', a: '#46382E', b: '#713B42', c: '#B69A69', ink: '#20201E' },
+  vermilion: { bg: '#F2E5DD', a: '#B96D51', b: '#713B42', c: '#929B85', ink: '#20201E' },
+  forest: { bg: '#EAEDE6', a: '#929B85', b: '#46382E', c: '#B69A69', ink: '#20201E' },
+  charcoal: { bg: '#E8E3DA', a: '#20201E', b: '#46382E', c: '#B69A69', ink: '#20201E' },
+  'amber-dusk': { bg: '#EFE4D8', a: '#713B42', b: '#B69A69', c: '#46382E', ink: '#20201E' },
 };
 
 interface ArtCanvasProps {
@@ -18,6 +19,7 @@ interface ArtCanvasProps {
   className?: string;
   aspectClass?: string;
   showFrame?: boolean;
+  usePhotoFallback?: boolean;
 }
 
 export const ArtCanvas: React.FC<ArtCanvasProps> = ({
@@ -28,24 +30,26 @@ export const ArtCanvas: React.FC<ArtCanvasProps> = ({
   className = '',
   aspectClass = 'aspect-[4/3]',
   showFrame = false,
+  usePhotoFallback = true,
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
   const p = PALETTES[palette] || PALETTES['cave-gold'];
+  const resolvedSrc = imageUrl || (usePhotoFallback ? resolveArtworkImage(undefined, motif) : undefined);
 
-  if (imageUrl && !imgFailed && (imageUrl.startsWith('https://') || imageUrl.startsWith('http://') || imageUrl.startsWith('/'))) {
+  if (resolvedSrc && !imgFailed && (resolvedSrc.startsWith('https://') || resolvedSrc.startsWith('http://') || resolvedSrc.startsWith('/'))) {
     return (
       <div
-        className={`relative overflow-hidden ${aspectClass} ${
-          showFrame ? 'p-2.5 bg-[#F1ECE3] border border-[#E3DACB]' : ''
+        className={`relative overflow-hidden bg-[#ECE5D9] ${aspectClass} ${
+          showFrame ? 'p-3 bg-[#ECE5D9] border border-[#D8C7AE]' : ''
         } ${className}`}
       >
         <img
-          src={imageUrl}
+          src={resolvedSrc}
           alt={alt}
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
       </div>
     );

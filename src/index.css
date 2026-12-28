@@ -1,44 +1,51 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-atelier: "Cormorant Garamond", Georgia, serif;
+  --font-fraunces: "Fraunces", Georgia, serif;
   --font-manrope: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-paper: #FBF9F5;
+  /* Signature Painting Cave Luxury Palette */
   --color-ivory: #F5F1E9;
-  --color-limestone: #F1ECE3;
-  --color-parchment: #E3DACB;
-  --color-ink: #1C1917;
+  --color-paper: #F5F1E9;
+  --color-limestone: #ECE5D9;
+  --color-sand: #D8C7AE;
+  --color-parchment: #D8C7AE;
   --color-charcoal: #20201E;
-  --color-muted: #57534E;
+  --color-ink: #20201E;
+  --color-cave-brown: #46382E;
+  --color-muted: #5B554D;
+  --color-gold: #B69A69;
   --color-burgundy: #713B42;
   --color-sage: #929B85;
-  --color-gold: #B69A69;
   --color-terracotta: #B96D51;
-  --color-ochre: #C88A16;
-  --color-ochre-light: #FDF6E3;
-  --color-cerulean: #0E7490;
-  --color-vermilion: #C2410C;
-  --color-forest: #165B45;
+
+  /* Legacy alias mappings harmonized into the cave palette */
+  --color-ochre: #B69A69;
+  --color-ochre-light: #F1EADF;
+  --color-cerulean: #46382E;
+  --color-vermilion: #B96D51;
+  --color-forest: #4E5B47;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-manrope);
   }
 
-  h1, h2, h3, .font-display {
-    font-family: var(--font-display);
-    text-wrap: balance;
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    overflow-x: hidden;
   }
 
-  .font-atelier {
+  h1, h2, h3, .font-display, .font-atelier {
     font-family: var(--font-atelier);
     text-wrap: balance;
   }
@@ -58,8 +65,19 @@
 }
 
 .paper-grain {
-  background-image: radial-gradient(rgba(28, 25, 23, 0.032) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(32, 32, 30, 0.03) 1px, transparent 0);
+  background-size: 26px 26px;
+}
+
+.cave-ambient-glow {
+  background-image:
+    radial-gradient(ellipse 60% 45% at 22% 18%, rgba(182, 154, 105, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 80% 78%, rgba(185, 109, 81, 0.1), transparent 65%);
+}
+
+.cave-arch-frame {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
 }
 
 .brush-underline {
@@ -71,11 +89,10 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -0.08em;
-  height: 0.14em;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #B69A69 0%, #B96D51 52%, #713B42 100%);
-  opacity: 0.85;
+  bottom: -0.06em;
+  height: 1.5px;
+  background: linear-gradient(90deg, #B69A69 0%, #B96D51 55%, #713B42 100%);
+  opacity: 0.9;
 }
 
 @media (prefers-reduced-motion: reduce) {

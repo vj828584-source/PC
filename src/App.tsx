@@ -29,6 +29,8 @@ import { CustomerDashboard } from './pages/CustomerDashboard';
 import { ArtistDashboard } from './pages/ArtistDashboard';
 import { AdminDashboard } from './pages/AdminDashboard';
 
+import { MotionConfig } from 'framer-motion';
+
 function routeToHash(r: PageRoute): string {
   switch (r.page) {
     case 'home': return '#/';
@@ -65,7 +67,9 @@ function hashToRoute(hash: string): PageRoute {
     'workshops',
     'courses',
     'kids',
+    'programs',
     'caricatures',
+    'events',
     'community',
     'about',
     'contact',
@@ -90,13 +94,24 @@ const AppShell: React.FC = () => {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
+  useEffect(() => {
+    if (route.page === 'programs') {
+      const t = window.setTimeout(() => {
+        document.getElementById('atelier-programs')?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+      return () => window.clearTimeout(t);
+    }
+  }, [route.page]);
+
   const navigate = (next: PageRoute) => {
     const hash = routeToHash(next);
     if (window.location.hash !== hash) {
       window.location.hash = hash;
     }
     setRoute(next);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (next.page !== 'programs') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const renderPage = () => {
@@ -145,6 +160,7 @@ const AppShell: React.FC = () => {
       case 'course-detail':
         return <CourseDetailPage id={route.id} courses={catalog.courses} navigate={navigate} />;
       case 'kids':
+      case 'programs':
         return (
           <YoungArtistsAtelierPage
             kidsEntries={catalog.kidsEntries}
@@ -155,6 +171,7 @@ const AppShell: React.FC = () => {
           />
         );
       case 'caricatures':
+      case 'events':
         return <CaricaturesPage />;
       case 'community':
         return <CommunityPage artworks={catalog.artworks} navigate={navigate} />;
@@ -186,10 +203,12 @@ const AppShell: React.FC = () => {
 
 export default function App() {
   return (
-    <ErrorBoundary>
-      <AuthProvider>
-        <AppShell />
-      </AuthProvider>
-    </ErrorBoundary>
+    <MotionConfig reducedMotion="user">
+      <ErrorBoundary>
+        <AuthProvider>
+          <AppShell />
+        </AuthProvider>
+      </ErrorBoundary>
+    </MotionConfig>
   );
 }

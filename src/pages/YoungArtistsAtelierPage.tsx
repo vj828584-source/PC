@@ -217,7 +217,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
         ageBand: `Ages ${k.ageBand}`,
         motif: k.artMotif,
         palette: k.palette,
-        imageUrl: undefined as string | undefined,
+        imageUrl: k.imageUrl,
         note: k.isSample
           ? 'Curated atelier exhibition study.'
           : 'Published with verified parent or guardian consent.',

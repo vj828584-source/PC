@@ -72,14 +72,14 @@ export const AdminDashboard: React.FC<{ onRefresh: () => Promise<void> }> = ({ o
     if (authReady && isAdmin) loadAll();
   }, [authReady, isAdmin, loadAll]);
 
-  if (!authReady) return <div className="p-16 text-center text-sm text-[#5B554D]">Checking permissions...</div>;
+  if (!authReady) return <div className="p-16 text-center text-sm text-[#555049]">Checking permissions...</div>;
 
   if (!user || !isAdmin) {
     return (
       <div className="max-w-[640px] mx-auto px-5 py-20 text-center space-y-3">
-        <ShieldCheck size={36} className="mx-auto text-[#B96D51]" />
-        <h1 className="font-atelier text-3xl text-[#20201E]">Admin Access Restricted</h1>
-        <p className="text-sm text-[#5B554D]">Sign in with an authorized Painting Cave administrator account.</p>
+        <ShieldCheck size={36} className="mx-auto text-[#FF6655]" />
+        <h1 className="font-atelier text-3xl text-[#19191B]">Admin Access Restricted</h1>
+        <p className="text-sm text-[#555049]">Sign in with an authorized Painting Cave administrator account.</p>
       </div>
     );
   }
@@ -167,16 +167,16 @@ export const AdminDashboard: React.FC<{ onRefresh: () => Promise<void> }> = ({ o
 
   return (
     <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-12">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#D8C7AE] mb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#D8CBB6] mb-8">
         <div>
-          <p className="text-xs font-semibold text-[#B69A69] mb-1">Super-Admin Control Panel</p>
-          <h1 className="font-atelier text-3xl sm:text-4xl font-medium text-[#20201E]">
+          <p className="text-xs font-semibold text-[#C77A45] mb-1">Super-Admin Control Panel</p>
+          <h1 className="font-atelier text-3xl sm:text-4xl font-medium text-[#19191B]">
             Painting Cave Administration
           </h1>
         </div>
         <button
           onClick={seedStarterCatalog}
-          className="px-4 py-2.5 bg-[#20201E] text-[#F5F1E9] text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
+          className="px-4 py-2.5 bg-[#19191B] text-[#F6F0E5] text-xs font-semibold inline-flex items-center gap-2 cursor-pointer"
         >
           <Database size={14} />
           Publish Starter Live Catalog
@@ -184,19 +184,19 @@ export const AdminDashboard: React.FC<{ onRefresh: () => Promise<void> }> = ({ o
       </div>
 
       {notice && (
-        <div className="mb-6 p-4 bg-[#EAEDE6] border border-[#4E5B47]/30 text-xs font-medium text-[#4E5B47] flex items-center gap-2">
+        <div className="mb-6 p-4 bg-[#EEF1FE] border border-[#465BEA]/30 text-xs font-medium text-[#465BEA] flex items-center gap-2">
           <CheckCircle2 size={15} />
           <span>{notice}</span>
         </div>
       )}
 
-      <div className="flex items-center gap-1 overflow-x-auto pb-4 mb-8 border-b border-[#D8C7AE]">
+      <div className="flex items-center gap-1 overflow-x-auto pb-4 mb-8 border-b border-[#D8CBB6]">
         {tabs.map((t) => (
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
             className={`px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
-              tab === t.id ? 'bg-[#20201E] text-[#F5F1E9]' : 'text-[#5B554D] hover:bg-[#ECE5D9]'
+              tab === t.id ? 'bg-[#19191B] text-[#F6F0E5]' : 'text-[#555049] hover:bg-[#ECE3D3]'
             }`}
           >
             {t.label}
@@ -206,21 +206,21 @@ export const AdminDashboard: React.FC<{ onRefresh: () => Promise<void> }> = ({ o
 
       {tab === 'overview' && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 border border-[#D8C7AE] bg-[#F5F1E9]">
-            <p className="text-xs text-[#5B554D]">Registered Artists</p>
+          <div className="p-6 border border-[#D8CBB6] bg-[#F6F0E5]">
+            <p className="text-xs text-[#555049]">Registered Artists</p>
             <p className="font-atelier text-3xl tabular-nums mt-1">{artists.length}</p>
           </div>
-          <div className="p-6 border border-[#D8C7AE] bg-[#F5F1E9]">
-            <p className="text-xs text-[#5B554D]">Live Workshops</p>
+          <div className="p-6 border border-[#D8CBB6] bg-[#F6F0E5]">
+            <p className="text-xs text-[#555049]">Live Workshops</p>
             <p className="font-atelier text-3xl tabular-nums mt-1">{workshops.length}</p>
           </div>
-          <div className="p-6 border border-[#D8C7AE] bg-[#F5F1E9]">
-            <p className="text-xs text-[#5B554D]">Total Bookings</p>
+          <div className="p-6 border border-[#D8CBB6] bg-[#F6F0E5]">
+            <p className="text-xs text-[#555049]">Total Bookings</p>
             <p className="font-atelier text-3xl tabular-nums mt-1">{bookings.length}</p>
           </div>
-          <div className="p-6 border border-[#D8C7AE] bg-[#F5F1E9]">
-            <p className="text-xs text-[#5B554D]">Pending Kids Moderation</p>
-            <p className="font-atelier text-3xl text-[#B96D51] tabular-nums mt-1">
+          <div className="p-6 border border-[#D8CBB6] bg-[#F6F0E5]">
+            <p className="text-xs text-[#555049]">Pending Kids Moderation</p>
+            <p className="font-atelier text-3xl text-[#FF6655] tabular-nums mt-1">
               {kids.filter((k) => k.status === 'pending').length}
             </p>
           </div>
@@ -228,18 +228,18 @@ export const AdminDashboard: React.FC<{ onRefresh: () => Promise<void> }> = ({ o
       )}
 
       {tab === 'artists' && (
-        <div className="divide-y divide-[#D8C7AE] border border-[#D8C7AE] bg-[#F5F1E9]">
-          {artists.length === 0 ? <p className="p-6 text-sm text-[#5B554D]">No live artist registrations yet.</p> : artists.map((a) => (
+        <div className="divide-y divide-[#D8CBB6] border border-[#D8CBB6] bg-[#F6F0E5]">
+          {artists.length === 0 ? <p className="p-6 text-sm text-[#555049]">No live artist registrations yet.</p> : artists.map((a) => (
             <div key={a.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p className="text-xs text-[#5B554D]">{a.status} {a.verified ? '· Verified' : ''} · {a.location}</p>
-                <h3 className="font-atelier text-lg text-[#20201E]">{a.name}</h3>
+                <p className="text-xs text-[#555049]">{a.status} {a.verified ? '· Verified' : ''} · {a.location}</p>
+                <h3 className="font-atelier text-lg text-[#19191B]">{a.name}</h3>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => updateField('artists', a.id, { status: 'approved', verified: true })} className="px-3 py-1.5 bg-[#4E5B47] text-white text-xs font-semibold cursor-pointer">
+                <button onClick={() => updateField('artists', a.id, { status: 'approved', verified: true })} className="px-3 py-1.5 bg-[#465BEA] text-white text-xs font-semibold cursor-pointer">
                   Approve &amp; Verify
                 </button>
-                <button onClick={() => updateField('artists', a.id, { status: 'suspended', verified: false })} className="px-3 py-1.5 border border-[#B96D51] text-[#B96D51] text-xs font-semibold cursor-pointer">
+                <button onClick={() => updateField('artists', a.id, { status: 'suspended', verified: false })} className="px-3 py-1.5 border border-[#FF6655] text-[#FF6655] text-xs font-semibold cursor-pointer">
                   Suspend
                 </button>
               </div>
@@ -249,16 +249,16 @@ export const AdminDashboard: React.FC<{ onRefresh: () => Promise<void> }> = ({ o
       )}
 
       {tab === 'artworks' && (
-        <div className="divide-y divide-[#D8C7AE] border border-[#D8C7AE] bg-[#F5F1E9]">
-          {artworks.length === 0 ? <p className="p-6 text-sm text-[#5B554D]">No live artwork submissions yet.</p> : artworks.map((w) => (
+        <div className="divide-y divide-[#D8CBB6] border border-[#D8CBB6] bg-[#F6F0E5]">
+          {artworks.length === 0 ? <p className="p-6 text-sm text-[#555049]">No live artwork submissions yet.</p> : artworks.map((w) => (
             <div key={w.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p className="text-xs text-[#5B554D]">{w.category} · {w.status} · {w.artistName}</p>
-                <h3 className="font-atelier text-lg text-[#20201E]">{w.title}</h3>
+                <p className="text-xs text-[#555049]">{w.category} · {w.status} · {w.artistName}</p>
+                <h3 className="font-atelier text-lg text-[#19191B]">{w.title}</h3>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => updateField('artworks', w.id, { status: 'approved' })} className="px-3 py-1.5 bg-[#4E5B47] text-white text-xs font-semibold cursor-pointer">Approve</button>
-                <button onClick={() => updateField('artworks', w.id, { status: 'hidden' })} className="px-3 py-1.5 border border-[#5B554D] text-xs font-semibold cursor-pointer">Hide</button>
+                <button onClick={() => updateField('artworks', w.id, { status: 'approved' })} className="px-3 py-1.5 bg-[#465BEA] text-white text-xs font-semibold cursor-pointer">Approve</button>
+                <button onClick={() => updateField('artworks', w.id, { status: 'hidden' })} className="px-3 py-1.5 border border-[#555049] text-xs font-semibold cursor-pointer">Hide</button>
               </div>
             </div>
           ))}
@@ -266,16 +266,16 @@ export const AdminDashboard: React.FC<{ onRefresh: () => Promise<void> }> = ({ o
       )}
 
       {tab === 'workshops' && (
-        <div className="divide-y divide-[#D8C7AE] border border-[#D8C7AE] bg-[#F5F1E9]">
-          {workshops.length === 0 ? <p className="p-6 text-sm text-[#5B554D]">No live workshops yet. Click "Publish Starter Live Catalog" above to seed live sessions.</p> : workshops.map((ws) => (
+        <div className="divide-y divide-[#D8CBB6] border border-[#D8CBB6] bg-[#F6F0E5]">
+          {workshops.length === 0 ? <p className="p-6 text-sm text-[#555049]">No live workshops yet. Click "Publish Starter Live Catalog" above to seed live sessions.</p> : workshops.map((ws) => (
             <div key={ws.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p className="text-xs text-[#5B554D]">{ws.dateStr} · {ws.bookedSeats}/{ws.capacity} booked · {ws.status}</p>
-                <h3 className="font-atelier text-lg text-[#20201E]">{ws.title}</h3>
+                <p className="text-xs text-[#555049]">{ws.dateStr} · {ws.bookedSeats}/{ws.capacity} booked · {ws.status}</p>
+                <h3 className="font-atelier text-lg text-[#19191B]">{ws.title}</h3>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => updateField('workshops', ws.id, { status: 'published' })} className="px-3 py-1.5 bg-[#4E5B47] text-white text-xs font-semibold cursor-pointer">Publish</button>
-                <button onClick={() => updateField('workshops', ws.id, { status: 'cancelled' })} className="px-3 py-1.5 border border-[#B96D51] text-[#B96D51] text-xs font-semibold cursor-pointer">Cancel</button>
+                <button onClick={() => updateField('workshops', ws.id, { status: 'published' })} className="px-3 py-1.5 bg-[#465BEA] text-white text-xs font-semibold cursor-pointer">Publish</button>
+                <button onClick={() => updateField('workshops', ws.id, { status: 'cancelled' })} className="px-3 py-1.5 border border-[#FF6655] text-[#FF6655] text-xs font-semibold cursor-pointer">Cancel</button>
               </div>
             </div>
           ))}
@@ -283,17 +283,17 @@ export const AdminDashboard: React.FC<{ onRefresh: () => Promise<void> }> = ({ o
       )}
 
       {tab === 'bookings' && (
-        <div className="divide-y divide-[#D8C7AE] border border-[#D8C7AE] bg-[#F5F1E9]">
-          {bookings.length === 0 ? <p className="p-6 text-sm text-[#5B554D]">No workshop bookings yet.</p> : bookings.map((b) => (
+        <div className="divide-y divide-[#D8CBB6] border border-[#D8CBB6] bg-[#F6F0E5]">
+          {bookings.length === 0 ? <p className="p-6 text-sm text-[#555049]">No workshop bookings yet.</p> : bookings.map((b) => (
             <div key={b.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p className="text-xs text-[#5B554D]">{b.participantName} · {b.participantEmail} · {b.status}</p>
-                <h3 className="font-atelier text-lg text-[#20201E]">{b.workshopTitle} ({b.participantsCount})</h3>
+                <p className="text-xs text-[#555049]">{b.participantName} · {b.participantEmail} · {b.status}</p>
+                <h3 className="font-atelier text-lg text-[#19191B]">{b.workshopTitle} ({b.participantsCount})</h3>
                 <p className="text-xs font-mono tabular-nums">{formatMoney(b.totalAmount, b.currency)}</p>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => updateField('bookings', b.id, { status: 'confirmed' })} className="px-3 py-1.5 bg-[#4E5B47] text-white text-xs font-semibold cursor-pointer">Confirm</button>
-                <button onClick={() => updateField('bookings', b.id, { status: 'refunded' })} className="px-3 py-1.5 border border-[#B96D51] text-[#B96D51] text-xs font-semibold cursor-pointer">Mark Refunded</button>
+                <button onClick={() => updateField('bookings', b.id, { status: 'confirmed' })} className="px-3 py-1.5 bg-[#465BEA] text-white text-xs font-semibold cursor-pointer">Confirm</button>
+                <button onClick={() => updateField('bookings', b.id, { status: 'refunded' })} className="px-3 py-1.5 border border-[#FF6655] text-[#FF6655] text-xs font-semibold cursor-pointer">Mark Refunded</button>
               </div>
             </div>
           ))}
@@ -301,16 +301,16 @@ export const AdminDashboard: React.FC<{ onRefresh: () => Promise<void> }> = ({ o
       )}
 
       {tab === 'kids' && (
-        <div className="divide-y divide-[#D8C7AE] border border-[#D8C7AE] bg-[#F5F1E9]">
-          {kids.length === 0 ? <p className="p-6 text-sm text-[#5B554D]">No kids artwork awaiting moderation.</p> : kids.map((k) => (
+        <div className="divide-y divide-[#D8CBB6] border border-[#D8CBB6] bg-[#F6F0E5]">
+          {kids.length === 0 ? <p className="p-6 text-sm text-[#555049]">No kids artwork awaiting moderation.</p> : kids.map((k) => (
             <div key={k.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <p className="text-xs text-[#4E5B47]">Ages {k.ageBand} · Consent: {k.parentalConsent ? 'Yes' : 'No'} · {k.status}</p>
-                <h3 className="font-atelier text-lg text-[#20201E]">{k.title} ({k.childFirstName})</h3>
+                <p className="text-xs text-[#465BEA]">Ages {k.ageBand} · Consent: {k.parentalConsent ? 'Yes' : 'No'} · {k.status}</p>
+                <h3 className="font-atelier text-lg text-[#19191B]">{k.title} ({k.childFirstName})</h3>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => updateField('kidsEntries', k.id, { status: 'approved' })} className="px-3 py-1.5 bg-[#4E5B47] text-white text-xs font-semibold cursor-pointer">Approve</button>
-                <button onClick={() => updateField('kidsEntries', k.id, { status: 'rejected' })} className="px-3 py-1.5 border border-[#B96D51] text-[#B96D51] text-xs font-semibold cursor-pointer">Reject</button>
+                <button onClick={() => updateField('kidsEntries', k.id, { status: 'approved' })} className="px-3 py-1.5 bg-[#465BEA] text-white text-xs font-semibold cursor-pointer">Approve</button>
+                <button onClick={() => updateField('kidsEntries', k.id, { status: 'rejected' })} className="px-3 py-1.5 border border-[#FF6655] text-[#FF6655] text-xs font-semibold cursor-pointer">Reject</button>
               </div>
             </div>
           ))}
@@ -319,27 +319,27 @@ export const AdminDashboard: React.FC<{ onRefresh: () => Promise<void> }> = ({ o
 
       {tab === 'inquiries' && (
         <div className="space-y-6">
-          <div className="divide-y divide-[#D8C7AE] border border-[#D8C7AE] bg-[#F5F1E9]">
-            {inquiries.length === 0 ? <p className="p-6 text-sm text-[#5B554D]">No caricature or commission enquiries yet.</p> : inquiries.map((inq) => (
+          <div className="divide-y divide-[#D8CBB6] border border-[#D8CBB6] bg-[#F6F0E5]">
+            {inquiries.length === 0 ? <p className="p-6 text-sm text-[#555049]">No caricature or commission enquiries yet.</p> : inquiries.map((inq) => (
               <div key={inq.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs text-[#5B554D]">{inq.serviceType} · {inq.name} ({inq.email}) · {inq.status}</p>
-                  <p className="text-sm text-[#20201E] mt-1">{inq.notes}</p>
+                  <p className="text-xs text-[#555049]">{inq.serviceType} · {inq.name} ({inq.email}) · {inq.status}</p>
+                  <p className="text-sm text-[#19191B] mt-1">{inq.notes}</p>
                 </div>
                 <div className="flex gap-2 shrink-0">
-                  <button onClick={() => updateField('inquiries', inq.id, { status: 'quoted' })} className="px-3 py-1.5 bg-[#713B42] text-white text-xs font-semibold cursor-pointer">Quoted</button>
-                  <button onClick={() => updateField('inquiries', inq.id, { status: 'booked' })} className="px-3 py-1.5 bg-[#4E5B47] text-white text-xs font-semibold cursor-pointer">Booked</button>
+                  <button onClick={() => updateField('inquiries', inq.id, { status: 'quoted' })} className="px-3 py-1.5 bg-[#465BEA] text-white text-xs font-semibold cursor-pointer">Quoted</button>
+                  <button onClick={() => updateField('inquiries', inq.id, { status: 'booked' })} className="px-3 py-1.5 bg-[#465BEA] text-white text-xs font-semibold cursor-pointer">Booked</button>
                 </div>
               </div>
             ))}
           </div>
           {messages.length > 0 && (
-            <div className="divide-y divide-[#D8C7AE] border border-[#D8C7AE] bg-[#F5F1E9]">
+            <div className="divide-y divide-[#D8CBB6] border border-[#D8CBB6] bg-[#F6F0E5]">
               {messages.map((m) => (
                 <div key={m.id} className="p-5">
-                  <p className="text-xs text-[#5B554D]">{m.type} · {m.name} ({m.email})</p>
-                  <p className="text-sm font-medium text-[#20201E]">{m.subject}</p>
-                  <p className="text-xs text-[#5B554D] mt-1">{m.message}</p>
+                  <p className="text-xs text-[#555049]">{m.type} · {m.name} ({m.email})</p>
+                  <p className="text-sm font-medium text-[#19191B]">{m.subject}</p>
+                  <p className="text-xs text-[#555049] mt-1">{m.message}</p>
                 </div>
               ))}
             </div>
@@ -349,17 +349,17 @@ export const AdminDashboard: React.FC<{ onRefresh: () => Promise<void> }> = ({ o
 
       {tab === 'coupons' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <form onSubmit={createCoupon} className="bg-[#ECE5D9] border border-[#D8C7AE] p-6 space-y-4">
-            <h2 className="font-atelier text-2xl text-[#20201E]">Create / Update Coupon</h2>
-            <input required value={couponCode} onChange={(e) => setCouponCode(e.target.value.toUpperCase())} placeholder="CODE" className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm font-mono" />
-            <input required type="number" min={1} max={90} value={couponPct} onChange={(e) => setCouponPct(Number(e.target.value))} placeholder="Percent Off" className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm tabular-nums" />
-            <button type="submit" className="px-5 py-2.5 bg-[#20201E] text-[#F5F1E9] text-xs font-semibold cursor-pointer">Save Coupon</button>
+          <form onSubmit={createCoupon} className="bg-[#ECE3D3] border border-[#D8CBB6] p-6 space-y-4">
+            <h2 className="font-atelier text-2xl text-[#19191B]">Create / Update Coupon</h2>
+            <input required value={couponCode} onChange={(e) => setCouponCode(e.target.value.toUpperCase())} placeholder="CODE" className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm font-mono" />
+            <input required type="number" min={1} max={90} value={couponPct} onChange={(e) => setCouponPct(Number(e.target.value))} placeholder="Percent Off" className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm tabular-nums" />
+            <button type="submit" className="px-5 py-2.5 bg-[#19191B] text-[#F6F0E5] text-xs font-semibold cursor-pointer">Save Coupon</button>
           </form>
-          <div className="divide-y divide-[#D8C7AE] border border-[#D8C7AE] bg-[#F5F1E9]">
+          <div className="divide-y divide-[#D8CBB6] border border-[#D8CBB6] bg-[#F6F0E5]">
             {coupons.map((c) => (
               <div key={c.id} className="p-4 flex items-center justify-between text-sm">
                 <span className="font-mono font-semibold">{c.code}</span>
-                <span className="tabular-nums text-[#4E5B47]">{c.percentOff}% off</span>
+                <span className="tabular-nums text-[#465BEA]">{c.percentOff}% off</span>
               </div>
             ))}
           </div>

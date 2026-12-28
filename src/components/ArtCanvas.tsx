@@ -3,12 +3,12 @@ import type { ArtMotif, PaletteKey } from '../lib/types';
 import { resolveArtworkImage } from '../data/imageLibrary';
 
 export const PALETTES: Record<PaletteKey, { bg: string; a: string; b: string; c: string; ink: string }> = {
-  'cave-gold': { bg: '#EFE8DA', a: '#B69A69', b: '#46382E', c: '#B96D51', ink: '#20201E' },
-  cerulean: { bg: '#ECE5D9', a: '#46382E', b: '#713B42', c: '#B69A69', ink: '#20201E' },
-  vermilion: { bg: '#F2E5DD', a: '#B96D51', b: '#713B42', c: '#929B85', ink: '#20201E' },
-  forest: { bg: '#EAEDE6', a: '#929B85', b: '#46382E', c: '#B69A69', ink: '#20201E' },
-  charcoal: { bg: '#E8E3DA', a: '#20201E', b: '#46382E', c: '#B69A69', ink: '#20201E' },
-  'amber-dusk': { bg: '#EFE4D8', a: '#713B42', b: '#B69A69', c: '#46382E', ink: '#20201E' },
+  'cave-gold': { bg: '#F6F0E5', a: '#D5F16A', b: '#19191B', c: '#FF6655', ink: '#19191B' },
+  cerulean: { bg: '#EEF1FE', a: '#465BEA', b: '#19191B', c: '#D5F16A', ink: '#19191B' },
+  vermilion: { bg: '#FFF0ED', a: '#FF6655', b: '#C77A45', c: '#B9A7E8', ink: '#19191B' },
+  forest: { bg: '#F2F9DC', a: '#D5F16A', b: '#19191B', c: '#465BEA', ink: '#19191B' },
+  charcoal: { bg: '#ECE3D3', a: '#19191B', b: '#465BEA', c: '#FF6655', ink: '#19191B' },
+  'amber-dusk': { bg: '#F4EFFB', a: '#B9A7E8', b: '#C77A45', c: '#FF6655', ink: '#19191B' },
 };
 
 interface ArtCanvasProps {
@@ -39,8 +39,8 @@ export const ArtCanvas: React.FC<ArtCanvasProps> = ({
   if (resolvedSrc && !imgFailed && (resolvedSrc.startsWith('https://') || resolvedSrc.startsWith('http://') || resolvedSrc.startsWith('/'))) {
     return (
       <div
-        className={`relative overflow-hidden bg-[#ECE5D9] ${aspectClass} ${
-          showFrame ? 'p-3 bg-[#ECE5D9] border border-[#D8C7AE]' : ''
+        className={`relative overflow-hidden bg-[#ECE3D3] ${aspectClass} ${
+          showFrame ? 'p-3 bg-[#F6F0E5] border-2 border-[#19191B]' : ''
         } ${className}`}
       >
         <img
@@ -49,7 +49,7 @@ export const ArtCanvas: React.FC<ArtCanvasProps> = ({
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setImgFailed(true)}
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
       </div>
     );
@@ -60,7 +60,7 @@ export const ArtCanvas: React.FC<ArtCanvasProps> = ({
       role="img"
       aria-label={alt}
       className={`relative overflow-hidden ${aspectClass} ${
-        showFrame ? 'p-2.5 bg-[#F1ECE3] border border-[#E3DACB]' : ''
+        showFrame ? 'p-2.5 bg-[#F6F0E5] border-2 border-[#19191B]' : ''
       } ${className}`}
       style={{ backgroundColor: p.bg }}
     >

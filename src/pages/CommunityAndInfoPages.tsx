@@ -72,22 +72,22 @@ export const CommunityPage: React.FC<{
   };
 
   return (
-    <div className="bg-[#F5F1E9] text-[#20201E]">
-      <section className="relative bg-[#20201E] text-[#F5F1E9] overflow-hidden">
+    <div className="bg-[#F6F0E5] text-[#19191B]">
+      <section className="relative bg-[#19191B] text-[#F6F0E5] overflow-hidden">
         <img
           src={CAVE_IMAGES.atelierExhibition}
           alt="Museum-style exhibition wall displaying framed artworks"
           className="absolute inset-0 w-full h-full object-cover opacity-35"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#20201E] via-[#20201E]/75 to-[#20201E]/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#19191B] via-[#19191B]/75 to-[#19191B]/45" />
         <div className="relative max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B69A69] mb-3">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C77A45] mb-3">
             Shared Studio Life
           </p>
-          <h1 className="font-atelier text-4xl sm:text-6xl font-normal text-[#F5F1E9] mb-3">
+          <h1 className="font-atelier text-4xl sm:text-6xl font-normal text-[#F6F0E5] mb-3">
             The Cave Community
           </h1>
-          <p className="text-sm sm:text-base text-[#D8C7AE] max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-[#D8CBB6] max-w-2xl leading-relaxed">
             Student highlights, verified member reflections, and creative challenges — built
             exclusively from real signed-in Painting Cave members.
           </p>
@@ -97,44 +97,44 @@ export const CommunityPage: React.FC<{
 
       <section>
         <div className="flex items-end justify-between mb-6">
-          <h2 className="font-atelier text-3xl text-[#20201E]">Featured Wall Highlights</h2>
-          <button onClick={() => navigate({ page: 'gallery' })} className="text-xs font-semibold text-[#713B42] underline cursor-pointer">
+          <h2 className="font-atelier text-3xl text-[#19191B]">Featured Wall Highlights</h2>
+          <button onClick={() => navigate({ page: 'gallery' })} className="text-xs font-semibold text-[#465BEA] underline cursor-pointer">
             View Full Gallery
           </button>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {artworks.slice(0, 4).map((a) => (
-            <button key={a.id} onClick={() => navigate({ page: 'artwork-detail', id: a.id })} className="text-left border border-[#D8C7AE] bg-[#F5F1E9] cursor-pointer">
+            <button key={a.id} onClick={() => navigate({ page: 'artwork-detail', id: a.id })} className="text-left border border-[#D8CBB6] bg-[#F6F0E5] cursor-pointer">
               <ArtCanvas motif={a.artMotif} palette={a.palette} imageUrl={a.imageUrl} alt={a.title} aspectClass="aspect-square" />
               <div className="p-4">
-                <h3 className="font-atelier text-base text-[#20201E]">{a.title}</h3>
-                <p className="text-xs text-[#5B554D] mt-0.5">{a.artistName}</p>
+                <h3 className="font-atelier text-base text-[#19191B]">{a.title}</h3>
+                <p className="text-xs text-[#555049] mt-0.5">{a.artistName}</p>
               </div>
             </button>
           ))}
         </div>
       </section>
 
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 border-t border-[#D8C7AE] pt-12">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 border-t border-[#D8CBB6] pt-12">
         <div className="lg:col-span-7 space-y-6">
-          <h2 className="font-atelier text-3xl text-[#20201E]">Verified Member Reflections</h2>
+          <h2 className="font-atelier text-3xl text-[#19191B]">Verified Member Reflections</h2>
           {reviews.length === 0 ? (
-            <div className="p-8 border border-[#D8C7AE] bg-[#ECE5D9]/50 text-sm text-[#5B554D]">
+            <div className="p-8 border border-[#D8CBB6] bg-[#ECE3D3]/50 text-sm text-[#555049]">
               No community reviews posted yet. Be the first signed-in member to share your story!
             </div>
           ) : (
             <div className="space-y-4">
               {reviews.map((rev) => (
-                <div key={rev.id} className="p-6 border border-[#D8C7AE] bg-[#F5F1E9]">
+                <div key={rev.id} className="p-6 border border-[#D8CBB6] bg-[#F6F0E5]">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-semibold text-sm text-[#20201E]">{rev.userName}</span>
-                    <span className="flex items-center gap-0.5 text-[#B69A69]">
+                    <span className="font-semibold text-sm text-[#19191B]">{rev.userName}</span>
+                    <span className="flex items-center gap-0.5 text-[#C77A45]">
                       {Array.from({ length: rev.rating }).map((_, i) => (
                         <Star key={i} size={13} fill="currentColor" />
                       ))}
                     </span>
                   </div>
-                  <p className="text-sm text-[#5B554D] leading-relaxed">{rev.comment}</p>
+                  <p className="text-sm text-[#555049] leading-relaxed">{rev.comment}</p>
                 </div>
               ))}
             </div>
@@ -142,11 +142,11 @@ export const CommunityPage: React.FC<{
         </div>
 
         <div className="lg:col-span-5">
-          <form onSubmit={handleReview} className="bg-[#ECE5D9] border border-[#D8C7AE] p-7 space-y-4">
-            <h3 className="font-atelier text-2xl text-[#20201E]">Share Your Experience</h3>
+          <form onSubmit={handleReview} className="bg-[#ECE3D3] border border-[#D8CBB6] p-7 space-y-4">
+            <h3 className="font-atelier text-2xl text-[#19191B]">Share Your Experience</h3>
             <div>
-              <label className="block text-xs font-semibold text-[#20201E] mb-1">Rating</label>
-              <select value={rating} onChange={(e) => setRating(Number(e.target.value))} className="w-full px-3 py-2 bg-white border border-[#D8C7AE] text-sm">
+              <label className="block text-xs font-semibold text-[#19191B] mb-1">Rating</label>
+              <select value={rating} onChange={(e) => setRating(Number(e.target.value))} className="w-full px-3 py-2 bg-white border border-[#D8CBB6] text-sm">
                 <option value={5}>5 — Extraordinary</option>
                 <option value={4}>4 — Very Good</option>
                 <option value={3}>3 — Good</option>
@@ -155,11 +155,11 @@ export const CommunityPage: React.FC<{
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#20201E] mb-1">Your Reflection *</label>
-              <textarea required minLength={3} maxLength={1000} rows={4} value={comment} onChange={(e) => setComment(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+              <label className="block text-xs font-semibold text-[#19191B] mb-1">Your Reflection *</label>
+              <textarea required minLength={3} maxLength={1000} rows={4} value={comment} onChange={(e) => setComment(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm" />
             </div>
-            {savedMsg && <p className="text-xs font-medium text-[#4E5B47]">{savedMsg}</p>}
-            <button type="submit" className="w-full py-3 bg-[#20201E] text-[#F5F1E9] text-xs font-semibold cursor-pointer">
+            {savedMsg && <p className="text-xs font-medium text-[#465BEA]">{savedMsg}</p>}
+            <button type="submit" className="w-full py-3 bg-[#19191B] text-[#F6F0E5] text-xs font-semibold cursor-pointer">
               {user ? 'Post Verified Review' : 'Sign In with Google to Post'}
             </button>
           </form>
@@ -174,42 +174,42 @@ export const CommunityPage: React.FC<{
 export const AboutPage: React.FC<{ navigate: (next: PageRoute) => void }> = ({ navigate }) => (
   <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-16 space-y-12">
     <div>
-      <p className="text-xs font-medium tracking-[0.12em] text-[#5B554D] mb-2">Our Manifesto</p>
-      <h1 className="font-atelier text-4xl sm:text-5xl font-medium text-[#20201E] mb-6">
+      <p className="text-xs font-medium tracking-[0.12em] text-[#555049] mb-2">Our Manifesto</p>
+      <h1 className="font-atelier text-4xl sm:text-5xl font-medium text-[#19191B] mb-6">
         Enter the Cave. Discover Your Creativity.
       </h1>
-      <p className="text-base text-[#5B554D] leading-relaxed">
+      <p className="text-base text-[#555049] leading-relaxed">
         Painting Cave brings together the warmth of an intimate neighborhood art studio and the
         reach of an international gallery marketplace. From earliest cave paintings to contemporary
         mixed media, human imagination has always sought a shelter where curiosity feels welcome.
       </p>
     </div>
-    <div className="overflow-hidden border border-[#D8C7AE] bg-[#ECE5D9] p-3">
+    <div className="overflow-hidden border border-[#D8CBB6] bg-[#ECE3D3] p-3">
       <img
         src={CAVE_IMAGES.caveHero}
         alt="Architectural underground cave-inspired contemporary art museum hall"
         className="w-full aspect-[16/9] object-cover"
       />
     </div>
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-[#D8C7AE] pt-10 text-sm">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-[#D8CBB6] pt-10 text-sm">
       <div>
-        <h2 className="font-atelier text-xl text-[#20201E] mb-2">For Artists</h2>
-        <p className="text-[#5B554D] leading-relaxed">Unique public portfolios, admin verification, workshop creation, and artwork curation with zero hidden clutter.</p>
+        <h2 className="font-atelier text-xl text-[#19191B] mb-2">For Artists</h2>
+        <p className="text-[#555049] leading-relaxed">Unique public portfolios, admin verification, workshop creation, and artwork curation with zero hidden clutter.</p>
       </div>
       <div>
-        <h2 className="font-atelier text-xl text-[#20201E] mb-2">For Learners</h2>
-        <p className="text-[#5B554D] leading-relaxed">Live studio and online workshops, structured course paths, progress tracking, and completion certificates.</p>
+        <h2 className="font-atelier text-xl text-[#19191B] mb-2">For Learners</h2>
+        <p className="text-[#555049] leading-relaxed">Live studio and online workshops, structured course paths, progress tracking, and completion certificates.</p>
       </div>
       <div>
-        <h2 className="font-atelier text-xl text-[#20201E] mb-2">For Families</h2>
-        <p className="text-[#5B554D] leading-relaxed">A parent-managed Kids Creative World built around explicit guardian consent and moderated artwork displays.</p>
+        <h2 className="font-atelier text-xl text-[#19191B] mb-2">For Families</h2>
+        <p className="text-[#555049] leading-relaxed">A parent-managed Kids Creative World built around explicit guardian consent and moderated artwork displays.</p>
       </div>
     </div>
     <div className="flex flex-wrap gap-3">
-      <button onClick={() => navigate({ page: 'artist-register' })} className="px-6 py-3 bg-[#20201E] text-[#F5F1E9] text-sm font-semibold cursor-pointer">
+      <button onClick={() => navigate({ page: 'artist-register' })} className="px-6 py-3 bg-[#19191B] text-[#F6F0E5] text-sm font-semibold cursor-pointer">
         Join as an Artist
       </button>
-      <button onClick={() => navigate({ page: 'workshops' })} className="px-6 py-3 border border-[#D8C7AE] text-sm font-semibold cursor-pointer">
+      <button onClick={() => navigate({ page: 'workshops' })} className="px-6 py-3 border border-[#D8CBB6] text-sm font-semibold cursor-pointer">
         Explore Workshops
       </button>
     </div>
@@ -250,26 +250,26 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div className="max-w-[780px] mx-auto px-5 sm:px-8 py-16">
-      <h1 className="font-atelier text-4xl sm:text-5xl font-medium text-[#20201E] mb-3">Contact Us</h1>
-      <p className="text-sm text-[#5B554D] mb-10">
+      <h1 className="font-atelier text-4xl sm:text-5xl font-medium text-[#19191B] mb-3">Contact Us</h1>
+      <p className="text-sm text-[#555049] mb-10">
         Questions about workshops, artist onboarding, corporate events, or kids classes? Reach the
         Painting Cave studio desk directly.
       </p>
       {done ? (
-        <div className="p-10 border border-[#D8C7AE] bg-[#ECE5D9] text-center space-y-3">
-          <CheckCircle2 size={36} className="mx-auto text-[#4E5B47]" />
-          <h2 className="font-atelier text-2xl text-[#20201E]">Message Sent</h2>
-          <p className="text-sm text-[#5B554D]">Our studio team will review your note from the admin inbox.</p>
+        <div className="p-10 border border-[#D8CBB6] bg-[#ECE3D3] text-center space-y-3">
+          <CheckCircle2 size={36} className="mx-auto text-[#465BEA]" />
+          <h2 className="font-atelier text-2xl text-[#19191B]">Message Sent</h2>
+          <p className="text-sm text-[#555049]">Our studio team will review your note from the admin inbox.</p>
         </div>
       ) : (
-        <form onSubmit={submit} className="space-y-4 border border-[#D8C7AE] bg-[#F5F1E9] p-8">
+        <form onSubmit={submit} className="space-y-4 border border-[#D8CBB6] bg-[#F6F0E5] p-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
-            <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" className="px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+            <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm" />
+            <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" className="px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm" />
           </div>
-          <input required value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject" className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
-          <textarea required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
-          <button type="submit" className="px-6 py-3 bg-[#20201E] text-[#F5F1E9] text-sm font-semibold cursor-pointer">
+          <input required value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject" className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm" />
+          <textarea required rows={5} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm" />
+          <button type="submit" className="px-6 py-3 bg-[#19191B] text-[#F6F0E5] text-sm font-semibold cursor-pointer">
             {user ? 'Send Message' : 'Sign In with Google to Message'}
           </button>
         </form>
@@ -281,14 +281,14 @@ export const ContactPage: React.FC = () => {
 /* ---------------- FAQS ---------------- */
 export const FaqsPage: React.FC = () => (
   <div className="max-w-[820px] mx-auto px-5 sm:px-8 py-16">
-    <h1 className="font-atelier text-4xl sm:text-5xl font-medium text-[#20201E] mb-10">
+    <h1 className="font-atelier text-4xl sm:text-5xl font-medium text-[#19191B] mb-10">
       Frequently Asked Questions
     </h1>
-    <div className="divide-y divide-[#D8C7AE] border-y border-[#D8C7AE]">
+    <div className="divide-y divide-[#D8CBB6] border-y border-[#D8CBB6]">
       {FAQ_ITEMS.map((item) => (
         <div key={item.q} className="py-6">
-          <h2 className="font-atelier text-xl text-[#20201E] mb-2">{item.q}</h2>
-          <p className="text-sm text-[#5B554D] leading-relaxed">{item.a}</p>
+          <h2 className="font-atelier text-xl text-[#19191B] mb-2">{item.q}</h2>
+          <p className="text-sm text-[#555049] leading-relaxed">{item.a}</p>
         </div>
       ))}
     </div>
@@ -306,8 +306,8 @@ export const PolicyPage: React.FC<{ kind: 'privacy' | 'terms' | 'refunds' }> = (
 
   return (
     <div className="max-w-[820px] mx-auto px-5 sm:px-8 py-16 space-y-6">
-      <h1 className="font-atelier text-4xl font-medium text-[#20201E]">{title}</h1>
-      <div className="space-y-4 text-sm text-[#5B554D] leading-relaxed">
+      <h1 className="font-atelier text-4xl font-medium text-[#19191B]">{title}</h1>
+      <div className="space-y-4 text-sm text-[#555049] leading-relaxed">
         {kind === 'privacy' && (
           <>
             <p>Painting Cave isolates all personally identifiable contact records (email, phone, booking details, and artist verification applications) in owner- and admin-only collections.</p>
@@ -337,32 +337,32 @@ export const AuthPage: React.FC<{ navigate: (next: PageRoute) => void }> = ({ na
 
   return (
     <div className="max-w-[520px] mx-auto px-5 py-20">
-      <div className="border border-[#D8C7AE] bg-[#ECE5D9] p-10 text-center space-y-6">
+      <div className="border border-[#D8CBB6] bg-[#ECE3D3] p-10 text-center space-y-6">
         <img
           src="/assets/aistudio/image_cf31c184.png"
           alt="Painting Cave"
           className="w-20 h-20 mx-auto object-contain mix-blend-multiply"
         />
-        <h1 className="font-atelier text-3xl text-[#20201E]">
+        <h1 className="font-atelier text-3xl text-[#19191B]">
           {user ? 'You are signed in' : 'Enter Painting Cave'}
         </h1>
-        <p className="text-sm text-[#5B554D] leading-relaxed">
+        <p className="text-sm text-[#555049] leading-relaxed">
           {user
             ? `Signed in as ${user.email}. Visit your dashboard to manage bookings, courses, or your artist portfolio.`
             : 'Sign in securely with your Google account to book workshops, track online art courses, submit kids artwork as a parent, or apply as a verified artist.'}
         </p>
-        {authError && <p className="text-xs text-[#B96D51]">{authError}</p>}
+        {authError && <p className="text-xs text-[#FF6655]">{authError}</p>}
         {user ? (
           <div className="flex flex-col gap-3">
             <button
               onClick={() => navigate({ page: 'dashboard' })}
-              className="w-full py-3 bg-[#20201E] text-[#F5F1E9] text-sm font-semibold cursor-pointer"
+              className="w-full py-3 bg-[#19191B] text-[#F6F0E5] text-sm font-semibold cursor-pointer"
             >
               Open My Account
             </button>
             <button
               onClick={logout}
-              className="w-full py-2.5 border border-[#D8C7AE] text-xs font-semibold text-[#5B554D] cursor-pointer"
+              className="w-full py-2.5 border border-[#D8CBB6] text-xs font-semibold text-[#555049] cursor-pointer"
             >
               Sign Out
             </button>
@@ -370,7 +370,7 @@ export const AuthPage: React.FC<{ navigate: (next: PageRoute) => void }> = ({ na
         ) : (
           <button
             onClick={signInWithGoogle}
-            className="w-full py-3.5 bg-[#20201E] text-[#F5F1E9] text-sm font-semibold hover:bg-[#46382E] cursor-pointer"
+            className="w-full py-3.5 bg-[#19191B] text-[#F6F0E5] text-sm font-semibold hover:bg-[#2D2622] cursor-pointer"
           >
             Continue with Google
           </button>

@@ -1,4 +1,5 @@
 import type { Currency } from './types';
+import { DEFAULT_CURRENCY, formatCurrency } from './currency';
 
 export function sanitizeId(input: string): string {
   return input
@@ -23,11 +24,8 @@ export function clampUrl(input: string, maxLen = 400): string {
   return '';
 }
 
-export function formatMoney(amount: number, currency: Currency): string {
-  if (amount === 0) return 'Free';
-  const symbol =
-    currency === 'INR' ? '₹' : currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$';
-  return `${symbol}${amount.toLocaleString('en-US')}`;
+export function formatMoney(amount: number, currency: Currency = DEFAULT_CURRENCY): string {
+  return formatCurrency(amount, currency, DEFAULT_CURRENCY);
 }
 
 export function makeDocId(prefix: string): string {

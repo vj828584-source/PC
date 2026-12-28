@@ -79,9 +79,9 @@ export const CustomerDashboard: React.FC<{
   if (!user) {
     return (
       <div className="max-w-[640px] mx-auto px-5 py-20 text-center space-y-4">
-        <h1 className="font-atelier text-3xl text-[#20201E]">Sign In Required</h1>
-        <p className="text-sm text-[#5B554D]">Open your Painting Cave account to manage bookings, courses, and saved items.</p>
-        <button onClick={() => navigate({ page: 'auth' })} className="px-6 py-3 bg-[#20201E] text-[#F5F1E9] text-sm font-semibold cursor-pointer">
+        <h1 className="font-atelier text-3xl text-[#19191B]">Sign In Required</h1>
+        <p className="text-sm text-[#555049]">Open your Painting Cave account to manage bookings, courses, and saved items.</p>
+        <button onClick={() => navigate({ page: 'auth' })} className="px-6 py-3 bg-[#19191B] text-[#F6F0E5] text-sm font-semibold cursor-pointer">
           Go to Sign In
         </button>
       </div>
@@ -130,26 +130,26 @@ export const CustomerDashboard: React.FC<{
 
   return (
     <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-12">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#D8C7AE] mb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#D8CBB6] mb-8">
         <div>
-          <p className="text-xs text-[#5B554D] mb-1">
+          <p className="text-xs text-[#555049] mb-1">
             {profile?.role || 'Member'} · {user.email}
           </p>
-          <h1 className="font-atelier text-3xl sm:text-4xl font-medium text-[#20201E]">
+          <h1 className="font-atelier text-3xl sm:text-4xl font-medium text-[#19191B]">
             Welcome, {profile?.displayName || user.displayName || 'Creator'}
           </h1>
         </div>
         <div className="flex flex-wrap gap-2.5">
           <button
             onClick={() => navigate({ page: 'artist-dashboard' })}
-            className="px-4 py-2 border border-[#20201E] text-xs font-semibold hover:bg-[#ECE5D9] cursor-pointer"
+            className="px-4 py-2 border border-[#19191B] text-xs font-semibold hover:bg-[#ECE3D3] cursor-pointer"
           >
             Artist Studio
           </button>
           {isAdmin && (
             <button
               onClick={() => navigate({ page: 'admin' })}
-              className="px-4 py-2 bg-[#B69A69] text-[#20201E] text-xs font-semibold hover:bg-[#C9AE7D] cursor-pointer"
+              className="px-4 py-2 bg-[#C77A45] text-[#19191B] text-xs font-semibold hover:bg-[#C9AE7D] cursor-pointer"
             >
               Admin Panel
             </button>
@@ -159,7 +159,7 @@ export const CustomerDashboard: React.FC<{
               await logout();
               navigate({ page: 'home' });
             }}
-            className="px-4 py-2 border border-[#D8C7AE] text-[#5B554D] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 border border-[#D8CBB6] text-[#555049] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <LogOut size={13} />
             Sign Out
@@ -167,13 +167,13 @@ export const CustomerDashboard: React.FC<{
         </div>
       </div>
 
-      <div className="flex items-center gap-1 overflow-x-auto pb-4 mb-8 border-b border-[#D8C7AE]">
+      <div className="flex items-center gap-1 overflow-x-auto pb-4 mb-8 border-b border-[#D8CBB6]">
         {tabs.map((t) => (
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
             className={`px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
-              tab === t.id ? 'bg-[#20201E] text-[#F5F1E9]' : 'text-[#5B554D] hover:bg-[#ECE5D9]'
+              tab === t.id ? 'bg-[#19191B] text-[#F6F0E5]' : 'text-[#555049] hover:bg-[#ECE3D3]'
             }`}
           >
             {t.label}
@@ -182,26 +182,26 @@ export const CustomerDashboard: React.FC<{
       </div>
 
       {loading ? (
-        <p className="text-sm text-[#5B554D] py-8">Loading your studio records...</p>
+        <p className="text-sm text-[#555049] py-8">Loading your studio records...</p>
       ) : (
         <>
           {tab === 'overview' && (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="p-6 border border-[#D8C7AE] bg-[#F5F1E9]">
-                <p className="text-xs text-[#5B554D] mb-1">Workshop Bookings</p>
-                <p className="font-atelier text-3xl text-[#20201E] tabular-nums">{bookings.length}</p>
+              <div className="p-6 border border-[#D8CBB6] bg-[#F6F0E5]">
+                <p className="text-xs text-[#555049] mb-1">Workshop Bookings</p>
+                <p className="font-atelier text-3xl text-[#19191B] tabular-nums">{bookings.length}</p>
               </div>
-              <div className="p-6 border border-[#D8C7AE] bg-[#F5F1E9]">
-                <p className="text-xs text-[#5B554D] mb-1">Enrolled Courses</p>
-                <p className="font-atelier text-3xl text-[#20201E] tabular-nums">{enrollments.length}</p>
+              <div className="p-6 border border-[#D8CBB6] bg-[#F6F0E5]">
+                <p className="text-xs text-[#555049] mb-1">Enrolled Courses</p>
+                <p className="font-atelier text-3xl text-[#19191B] tabular-nums">{enrollments.length}</p>
               </div>
-              <div className="p-6 border border-[#D8C7AE] bg-[#F5F1E9]">
-                <p className="text-xs text-[#5B554D] mb-1">Saved Items</p>
-                <p className="font-atelier text-3xl text-[#20201E] tabular-nums">{saved.length}</p>
+              <div className="p-6 border border-[#D8CBB6] bg-[#F6F0E5]">
+                <p className="text-xs text-[#555049] mb-1">Saved Items</p>
+                <p className="font-atelier text-3xl text-[#19191B] tabular-nums">{saved.length}</p>
               </div>
-              <div className="p-6 border border-[#D8C7AE] bg-[#F5F1E9]">
-                <p className="text-xs text-[#5B554D] mb-1">Certificates Earned</p>
-                <p className="font-atelier text-3xl text-[#4E5B47] tabular-nums">
+              <div className="p-6 border border-[#D8CBB6] bg-[#F6F0E5]">
+                <p className="text-xs text-[#555049] mb-1">Certificates Earned</p>
+                <p className="font-atelier text-3xl text-[#465BEA] tabular-nums">
                   {enrollments.filter((e) => e.certificateIssued).length}
                 </p>
               </div>
@@ -211,19 +211,19 @@ export const CustomerDashboard: React.FC<{
           {tab === 'bookings' && (
             <div className="space-y-4">
               {bookings.length === 0 ? (
-                <p className="text-sm text-[#5B554D]">No workshop bookings yet.</p>
+                <p className="text-sm text-[#555049]">No workshop bookings yet.</p>
               ) : (
                 bookings.map((b) => (
-                  <div key={b.id} className="p-5 border border-[#D8C7AE] bg-[#F5F1E9] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div key={b.id} className="p-5 border border-[#D8CBB6] bg-[#F6F0E5] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs text-[#5B554D]">{b.dateStr} · {b.participantsCount} participant(s) · Status: {b.status.replace('_', ' ')}</p>
-                      <h3 className="font-atelier text-xl text-[#20201E]">{b.workshopTitle}</h3>
-                      <p className="text-xs font-mono text-[#20201E] mt-1 tabular-nums">{formatMoney(b.totalAmount, b.currency)}</p>
+                      <p className="text-xs text-[#555049]">{b.dateStr} · {b.participantsCount} participant(s) · Status: {b.status.replace('_', ' ')}</p>
+                      <h3 className="font-atelier text-xl text-[#19191B]">{b.workshopTitle}</h3>
+                      <p className="text-xs font-mono text-[#19191B] mt-1 tabular-nums">{formatMoney(b.totalAmount, b.currency)}</p>
                     </div>
                     {b.status !== 'cancelled' && b.status !== 'refunded' && b.status !== 'refund_requested' && (
                       <button
                         onClick={() => requestRefund(b)}
-                        className="px-4 py-2 border border-[#B96D51] text-[#B96D51] text-xs font-semibold cursor-pointer self-start sm:self-center"
+                        className="px-4 py-2 border border-[#FF6655] text-[#FF6655] text-xs font-semibold cursor-pointer self-start sm:self-center"
                       >
                         Request Cancellation
                       </button>
@@ -237,19 +237,19 @@ export const CustomerDashboard: React.FC<{
           {tab === 'courses' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {enrollments.length === 0 ? (
-                <p className="text-sm text-[#5B554D]">No active course enrollments yet.</p>
+                <p className="text-sm text-[#555049]">No active course enrollments yet.</p>
               ) : (
                 enrollments.map((enr) => (
-                  <div key={enr.id} className="p-6 border border-[#D8C7AE] bg-[#F5F1E9] space-y-3">
+                  <div key={enr.id} className="p-6 border border-[#D8CBB6] bg-[#F6F0E5] space-y-3">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className="text-xs text-[#5B554D] capitalize">{enr.status}</p>
-                        <h3 className="font-atelier text-xl text-[#20201E]">{enr.courseTitle}</h3>
+                        <p className="text-xs text-[#555049] capitalize">{enr.status}</p>
+                        <h3 className="font-atelier text-xl text-[#19191B]">{enr.courseTitle}</h3>
                       </div>
-                      <span className="font-mono text-sm tabular-nums text-[#4E5B47]">{enr.progressPercent}%</span>
+                      <span className="font-mono text-sm tabular-nums text-[#465BEA]">{enr.progressPercent}%</span>
                     </div>
-                    <div className="w-full h-2 bg-[#D8C7AE]">
-                      <div className="h-full bg-[#4E5B47]" style={{ width: `${enr.progressPercent}%` }} />
+                    <div className="w-full h-2 bg-[#D8CBB6]">
+                      <div className="h-full bg-[#465BEA]" style={{ width: `${enr.progressPercent}%` }} />
                     </div>
                     {enr.certificateIssued && (
                       <p className="text-xs font-semibold text-[#B45309] flex items-center gap-1.5">
@@ -258,7 +258,7 @@ export const CustomerDashboard: React.FC<{
                     )}
                     <button
                       onClick={() => navigate({ page: 'course-detail', id: enr.courseId })}
-                      className="text-xs font-semibold text-[#713B42] underline cursor-pointer"
+                      className="text-xs font-semibold text-[#465BEA] underline cursor-pointer"
                     >
                       Continue Learning
                     </button>
@@ -271,15 +271,15 @@ export const CustomerDashboard: React.FC<{
           {tab === 'saved' && (
             <div className="space-y-3">
               {saved.length === 0 ? (
-                <p className="text-sm text-[#5B554D]">No saved artists or artworks yet.</p>
+                <p className="text-sm text-[#555049]">No saved artists or artworks yet.</p>
               ) : (
                 saved.map((item) => (
-                  <div key={item.id} className="p-4 border border-[#D8C7AE] bg-[#F5F1E9] flex items-center justify-between gap-4">
+                  <div key={item.id} className="p-4 border border-[#D8CBB6] bg-[#F6F0E5] flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs text-[#5B554D] capitalize">{item.targetType}</p>
-                      <h3 className="font-medium text-sm text-[#20201E]">{item.title}</h3>
+                      <p className="text-xs text-[#555049] capitalize">{item.targetType}</p>
+                      <h3 className="font-medium text-sm text-[#19191B]">{item.title}</h3>
                     </div>
-                    <button onClick={() => removeSaved(item.id)} className="p-2 text-[#5B554D] hover:text-[#B96D51] cursor-pointer" aria-label="Remove">
+                    <button onClick={() => removeSaved(item.id)} className="p-2 text-[#555049] hover:text-[#FF6655] cursor-pointer" aria-label="Remove">
                       <Trash2 size={15} />
                     </button>
                   </div>
@@ -291,12 +291,12 @@ export const CustomerDashboard: React.FC<{
           {tab === 'inquiries' && (
             <div className="space-y-4">
               {inquiries.length === 0 ? (
-                <p className="text-sm text-[#5B554D]">No caricature quotes or artist enquiries submitted yet.</p>
+                <p className="text-sm text-[#555049]">No caricature quotes or artist enquiries submitted yet.</p>
               ) : (
                 inquiries.map((inq) => (
-                  <div key={inq.id} className="p-5 border border-[#D8C7AE] bg-[#F5F1E9]">
-                    <p className="text-xs text-[#5B554D] mb-1">{inq.serviceType} · Status: {inq.status}</p>
-                    <p className="text-sm text-[#20201E] leading-relaxed">{inq.notes}</p>
+                  <div key={inq.id} className="p-5 border border-[#D8CBB6] bg-[#F6F0E5]">
+                    <p className="text-xs text-[#555049] mb-1">{inq.serviceType} · Status: {inq.status}</p>
+                    <p className="text-sm text-[#19191B] leading-relaxed">{inq.notes}</p>
                   </div>
                 ))
               )}
@@ -306,13 +306,13 @@ export const CustomerDashboard: React.FC<{
           {tab === 'kids' && (
             <div className="space-y-4">
               {kids.length === 0 ? (
-                <p className="text-sm text-[#5B554D]">No guardian-submitted kids entries yet.</p>
+                <p className="text-sm text-[#555049]">No guardian-submitted kids entries yet.</p>
               ) : (
                 kids.map((k) => (
-                  <div key={k.id} className="p-5 border border-[#D8C7AE] bg-[#F5F1E9]">
-                    <p className="text-xs text-[#4E5B47]">Ages {k.ageBand} · Moderation: {k.status}</p>
-                    <h3 className="font-atelier text-xl text-[#20201E]">{k.title}</h3>
-                    <p className="text-xs text-[#5B554D] mt-1">{k.childFirstName} · {k.challengeName}</p>
+                  <div key={k.id} className="p-5 border border-[#D8CBB6] bg-[#F6F0E5]">
+                    <p className="text-xs text-[#465BEA]">Ages {k.ageBand} · Moderation: {k.status}</p>
+                    <h3 className="font-atelier text-xl text-[#19191B]">{k.title}</h3>
+                    <p className="text-xs text-[#555049] mt-1">{k.childFirstName} · {k.challengeName}</p>
                   </div>
                 ))
               )}
@@ -320,27 +320,27 @@ export const CustomerDashboard: React.FC<{
           )}
 
           {tab === 'settings' && (
-            <form onSubmit={saveSettings} className="max-w-lg space-y-4 bg-[#ECE5D9] border border-[#D8C7AE] p-7">
-              <h2 className="font-atelier text-2xl text-[#20201E]">Account Preferences</h2>
+            <form onSubmit={saveSettings} className="max-w-lg space-y-4 bg-[#ECE3D3] border border-[#D8CBB6] p-7">
+              <h2 className="font-atelier text-2xl text-[#19191B]">Account Preferences</h2>
               <div>
-                <label className="block text-xs font-semibold text-[#20201E] mb-1">Display Name</label>
-                <input required value={nameDraft} onChange={(e) => setNameDraft(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+                <label className="block text-xs font-semibold text-[#19191B] mb-1">Display Name</label>
+                <input required value={nameDraft} onChange={(e) => setNameDraft(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm" />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#20201E] mb-1">Phone (private)</label>
-                <input value={phoneDraft} onChange={(e) => setPhoneDraft(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm" />
+                <label className="block text-xs font-semibold text-[#19191B] mb-1">Phone (private)</label>
+                <input value={phoneDraft} onChange={(e) => setPhoneDraft(e.target.value)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm" />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#20201E] mb-1">Primary Account Role</label>
-                <select value={roleDraft} onChange={(e) => setRoleDraft(e.target.value as UserRole)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8C7AE] text-sm">
+                <label className="block text-xs font-semibold text-[#19191B] mb-1">Primary Account Role</label>
+                <select value={roleDraft} onChange={(e) => setRoleDraft(e.target.value as UserRole)} className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm">
                   <option value="customer">Customer / Collector</option>
                   <option value="student">Online Art Student</option>
                   <option value="parent">Parent / Guardian</option>
                   <option value="artist">Artist / Instructor</option>
                 </select>
               </div>
-              {settingsMsg && <p className="text-xs font-medium text-[#4E5B47]">{settingsMsg}</p>}
-              <button type="submit" className="px-6 py-2.5 bg-[#20201E] text-[#F5F1E9] text-xs font-semibold cursor-pointer">
+              {settingsMsg && <p className="text-xs font-medium text-[#465BEA]">{settingsMsg}</p>}
+              <button type="submit" className="px-6 py-2.5 bg-[#19191B] text-[#F6F0E5] text-xs font-semibold cursor-pointer">
                 Save Changes
               </button>
             </form>

@@ -17,15 +17,15 @@ const BRUSHES: { id: BrushType; label: string; hint: string }[] = [
 ];
 
 const PIGMENTS: { name: string; hex: string }[] = [
-  { name: 'Charcoal', hex: '#20201E' },
-  { name: 'Burgundy', hex: '#713B42' },
-  { name: 'Terracotta', hex: '#B96D51' },
-  { name: 'Antique Gold', hex: '#B69A69' },
-  { name: 'Cave Ochre', hex: '#C88A16' },
-  { name: 'Sage', hex: '#929B85' },
-  { name: 'Forest Ink', hex: '#1E5A46' },
-  { name: 'Cerulean', hex: '#0E7490' },
-  { name: 'Warm Chalk', hex: '#E6DEC8' },
+  { name: 'Deep Ink', hex: '#19191B' },
+  { name: 'Electric Coral', hex: '#FF6655' },
+  { name: 'Creative Cobalt', hex: '#465BEA' },
+  { name: 'Acid Lime', hex: '#D5F16A' },
+  { name: 'Clay Orange', hex: '#C77A45' },
+  { name: 'Lavender', hex: '#B9A7E8' },
+  { name: 'Warm Canvas', hex: '#F6F0E5' },
+  { name: 'Forest Moss', hex: '#2E604A' },
+  { name: 'Sun Ochre', hex: '#D99B26' },
 ];
 
 const PAPER_BG = '#FAF6EE';
@@ -49,7 +49,7 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
   const redoRef = useRef<string[]>([]);
 
   const [brush, setBrush] = useState<BrushType>('acrylic');
-  const [color, setColor] = useState('#713B42');
+  const [color, setColor] = useState('#FF6655');
   const [size, setSize] = useState(14);
   const [opacity, setOpacity] = useState(0.8);
   const [hasStrokes, setHasStrokes] = useState(false);
@@ -314,9 +314,9 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
   };
 
   return (
-    <div className="bg-[#F5F1E9] border border-[#E3DACB]">
+    <div className="bg-[#F6F0E5] border-2 border-[#19191B]">
       {/* Studio Toolbar */}
-      <div className="px-5 py-4 border-b border-[#E3DACB] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="px-5 py-4 border-b-2 border-[#19191B] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         {/* Brush selector */}
         <div className="flex flex-wrap items-center gap-1.5">
           {BRUSHES.map((b) => (
@@ -325,10 +325,10 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
               type="button"
               onClick={() => setBrush(b.id)}
               title={b.hint}
-              className={`px-3 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
+              className={`px-3 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                 brush === b.id
-                  ? 'bg-[#20201E] text-[#F5F1E9]'
-                  : 'bg-[#FBF9F5] border border-[#E3DACB] text-[#57534E] hover:text-[#20201E]'
+                  ? 'bg-[#19191B] text-[#D5F16A]'
+                  : 'bg-[#FAF6EE] border border-[#19191B]/25 text-[#555049] hover:text-[#19191B] hover:border-[#19191B]'
               }`}
             >
               {b.id === 'eraser' ? (
@@ -349,7 +349,7 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
             type="button"
             onClick={handleUndo}
             disabled={!canUndo}
-            className="p-2 border border-[#D6CEBE] bg-[#FBF9F5] text-[#20201E] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+            className="p-2 border border-[#19191B]/30 bg-[#FAF6EE] text-[#19191B] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed hover:border-[#19191B]"
             aria-label="Undo"
             title="Undo"
           >
@@ -359,7 +359,7 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
             type="button"
             onClick={handleRedo}
             disabled={!canRedo}
-            className="p-2 border border-[#D6CEBE] bg-[#FBF9F5] text-[#20201E] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+            className="p-2 border border-[#19191B]/30 bg-[#FAF6EE] text-[#19191B] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed hover:border-[#19191B]"
             aria-label="Redo"
             title="Redo"
           >
@@ -368,7 +368,7 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
           <button
             type="button"
             onClick={handleClear}
-            className="p-2 border border-[#D6CEBE] bg-[#FBF9F5] text-[#20201E] hover:bg-[#EBE5D8] cursor-pointer"
+            className="p-2 border border-[#19191B]/30 bg-[#FAF6EE] text-[#19191B] hover:bg-[#ECE3D3] cursor-pointer"
             aria-label="Clear canvas"
             title="Clear canvas"
           >
@@ -377,7 +377,7 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
           <button
             type="button"
             onClick={handleDownload}
-            className="px-3 py-2 border border-[#D6CEBE] bg-[#FBF9F5] text-xs font-medium text-[#20201E] inline-flex items-center gap-1.5 hover:bg-[#EBE5D8] cursor-pointer whitespace-nowrap"
+            className="px-3 py-2 border border-[#19191B] bg-[#FAF6EE] text-xs font-semibold text-[#19191B] inline-flex items-center gap-1.5 hover:bg-[#D5F16A] cursor-pointer whitespace-nowrap transition-colors"
           >
             <Download size={14} />
             Save PNG
@@ -387,7 +387,7 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
               type="button"
               onClick={handleAnalyze}
               disabled={!hasStrokes}
-              className="px-4 py-2 bg-[#713B42] text-[#F5F1E9] text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#5B2E34] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
+              className="px-4 py-2 bg-[#465BEA] text-[#F6F0E5] text-xs font-semibold uppercase tracking-[0.08em] inline-flex items-center gap-1.5 hover:bg-[#FF6655] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed whitespace-nowrap"
             >
               <Sparkles size={14} />
               Match My Painting
@@ -409,7 +409,7 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
         />
         {!hasStrokes && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <p className="font-atelier italic text-2xl sm:text-3xl text-[#20201E]/30 px-4 text-center">
+            <p className="font-atelier italic text-2xl sm:text-3xl text-[#19191B]/30 px-4 text-center">
               Draw a line, test a wash, or mix pigments directly on this canvas.
             </p>
           </div>
@@ -417,9 +417,9 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
       </div>
 
       {/* Pigment & Stroke Controls */}
-      <div className="px-5 py-4 border-t border-[#E3DACB] bg-[#FBF9F5] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+      <div className="px-5 py-4 border-t-2 border-[#19191B] bg-[#FAF6EE] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="text-xs text-[#57534E] mr-1">Pigments</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#555049] mr-1">Pigments</span>
           {PIGMENTS.map((p) => (
             <button
               key={p.hex}
@@ -430,15 +430,15 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
               }}
               aria-label={`Select ${p.name}`}
               title={p.name}
-              className={`w-7 h-7 rounded-full border transition-transform cursor-pointer ${
+              className={`w-7 h-7 rounded-full border-2 transition-transform cursor-pointer ${
                 color === p.hex && brush !== 'eraser'
-                  ? 'border-[#20201E] scale-110 ring-2 ring-[#B69A69]/60'
-                  : 'border-[#D6CEBE] hover:scale-105'
+                  ? 'border-[#19191B] scale-115 ring-2 ring-[#465BEA]/55'
+                  : 'border-[#19191B]/25 hover:scale-105'
               }`}
               style={{ backgroundColor: p.hex }}
             />
           ))}
-          <label className="inline-flex items-center gap-1.5 text-xs text-[#57534E] ml-1 cursor-pointer">
+          <label className="inline-flex items-center gap-1.5 text-xs text-[#555049] ml-1 cursor-pointer">
             <span>Custom</span>
             <input
               type="color"
@@ -447,12 +447,12 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
                 setColor(e.target.value);
                 if (brush === 'eraser') setBrush('acrylic');
               }}
-              className="w-7 h-7 border border-[#D6CEBE] bg-transparent cursor-pointer"
+              className="w-7 h-7 border border-[#19191B]/30 bg-transparent cursor-pointer"
             />
           </label>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 text-xs text-[#57534E]">
+        <div className="flex flex-wrap items-center gap-6 text-xs text-[#555049]">
           <label className="flex items-center gap-3">
             <span>Size</span>
             <input
@@ -461,9 +461,9 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
               max={64}
               value={size}
               onChange={(e) => setSize(Number(e.target.value))}
-              className="w-24 accent-[#713B42] cursor-pointer"
+              className="w-24 accent-[#465BEA] cursor-pointer"
             />
-            <span className="font-mono tabular-nums text-[#20201E] w-8">{size}px</span>
+            <span className="font-mono tabular-nums text-[#19191B] w-8">{size}px</span>
           </label>
           <label className="flex items-center gap-3">
             <span>Opacity</span>
@@ -473,9 +473,9 @@ export const InteractiveCanvas: React.FC<InteractiveCanvasProps> = ({ onSendToAn
               max={100}
               value={Math.round(opacity * 100)}
               onChange={(e) => setOpacity(Number(e.target.value) / 100)}
-              className="w-24 accent-[#713B42] cursor-pointer"
+              className="w-24 accent-[#FF6655] cursor-pointer"
             />
-            <span className="font-mono tabular-nums text-[#20201E] w-10">
+            <span className="font-mono tabular-nums text-[#19191B] w-10">
               {Math.round(opacity * 100)}%
             </span>
           </label>

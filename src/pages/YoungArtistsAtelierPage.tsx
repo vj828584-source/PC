@@ -24,14 +24,17 @@ import type {
   WorkshopItem,
 } from '../lib/types';
 import { ArtCanvas } from '../components/ArtCanvas';
+import { CaveDivider, CaveStarMark } from '../components/CaveGraphics';
+import { CAVE_IMAGES } from '../data/imageLibrary';
 import { clampStr, formatMoney, makeDocId } from '../lib/validation';
 
-const IMG_HERO = '/src/assets/images/atelier_hero_studio_1798482541612.jpg';
-const IMG_HANDS = '/src/assets/images/atelier_intro_hands_1798482542253.jpg';
-const IMG_INTERIOR = '/src/assets/images/atelier_interior_wide_1798482542352.jpg';
-const IMG_CHARCOAL = '/src/assets/images/atelier_teen_charcoal_1798482542678.jpg';
-const IMG_WATERCOLOUR = '/src/assets/images/atelier_watercolour_table_1798482543187.jpg';
-const IMG_EXHIBITION = '/src/assets/images/atelier_exhibition_wall_1798482543169.jpg';
+const IMG_HERO = CAVE_IMAGES.atelierHero;
+const IMG_HANDS = CAVE_IMAGES.atelierHands;
+const IMG_INTERIOR = CAVE_IMAGES.atelierInterior;
+const IMG_CHARCOAL = CAVE_IMAGES.atelierCharcoal;
+const IMG_WATERCOLOUR = CAVE_IMAGES.atelierWatercolour;
+const IMG_EXHIBITION = CAVE_IMAGES.atelierExhibition;
+const IMG_KIDS_PAVILION = CAVE_IMAGES.kidsPavilion;
 
 interface AtelierProgram {
   index: string;
@@ -285,84 +288,87 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
   };
 
   return (
-    <div className="bg-[#F5F1E9] text-[#20201E] font-manrope overflow-x-clip">
-      {/* 1. CINEMATIC EDITORIAL HERO */}
-      <section ref={heroRef} className="relative border-b border-[#DCD4C6]">
-        <div className="max-w-[1380px] mx-auto px-5 sm:px-10 pt-10 pb-16 lg:pt-14 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div className="lg:col-span-5 flex flex-col justify-between py-2 lg:py-8">
-            <motion.p
+    <div className="bg-[#F6F0E5] text-[#19191B] font-manrope overflow-x-clip">
+      {/* 1. THE KIDS CAVE — PLAYFUL EDITORIAL HERO */}
+      <section ref={heroRef} className="relative bg-[#B9A7E8] text-[#19191B] overflow-hidden">
+        <div className="max-w-[1380px] mx-auto px-5 sm:px-10 pt-10 pb-20 lg:pt-14 lg:pb-28 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 flex flex-col justify-between py-2 lg:py-6">
+            <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: revealEase }}
-              className="text-xs tracking-[0.18em] text-[#713B42] font-medium mb-8 lg:mb-0"
+              className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#19191B] font-semibold mb-6"
             >
-              Painting Cave · The Young Artists Atelier
+              <CaveStarMark color="#FF6655" size={16} />
+              <span>Room 01 · The Kids Cave · Young Artists Atelier</span>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.85, delay: 0.08, ease: revealEase }}
+              className="font-cave text-[clamp(2.8rem,5.6vw,5.2rem)] leading-[0.94] font-extrabold tracking-[-0.03em] text-[#19191B] mb-6 uppercase"
+            >
+              Small Hands.
+              <br />
+              <span className="font-atelier italic font-normal normal-case text-[#19191B]">Boundless</span>{' '}
+              <span className="text-[#FF6655]">Worlds.</span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.18, ease: revealEase }}
+              className="text-[15px] sm:text-base text-[#19191B]/85 leading-[1.75] max-w-md mb-9"
+            >
+              A vivid, guardian-safe creative universe where young minds explore colour, texture,
+              observation, and bold imagination — guided by real practicing artists.
             </motion.p>
 
-            <div>
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.85, delay: 0.08, ease: revealEase }}
-                className="font-atelier text-[clamp(2.9rem,5.2vw,5.1rem)] leading-[1.02] font-normal tracking-[-0.015em] text-[#20201E] mb-6"
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.28, ease: revealEase }}
+              className="flex flex-wrap items-center gap-4"
+            >
+              <button
+                onClick={() => scrollTo('atelier-programs')}
+                className="px-7 py-4 bg-[#19191B] text-[#D5F16A] text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#FF6655] hover:text-[#F6F0E5] transition-colors duration-300 cursor-pointer whitespace-nowrap"
               >
-                Little Artists.
-                <br />
-                <span className="italic text-[#713B42]">Limitless</span> Possibilities.
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.18, ease: revealEase }}
-                className="text-[15px] sm:text-base text-[#524F49] leading-[1.75] max-w-md mb-10"
+                Explore Art Programs
+              </button>
+              <button
+                onClick={() => scrollTo('atelier-philosophy')}
+                className="py-3 text-xs font-bold uppercase tracking-[0.08em] text-[#19191B] border-b-2 border-[#19191B] hover:border-[#FF6655] hover:text-[#FF6655] transition-colors cursor-pointer whitespace-nowrap"
               >
-                An extraordinary creative journey where young minds discover the art of seeing,
-                imagining and creating.
-              </motion.p>
+                Discover Our Philosophy
+              </button>
+            </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75, delay: 0.28, ease: revealEase }}
-                className="flex flex-wrap items-center gap-4"
-              >
-                <button
-                  onClick={() => scrollTo('atelier-programs')}
-                  className="px-7 py-3.5 bg-[#20201E] text-[#F5F1E9] text-xs font-medium tracking-[0.08em] hover:bg-[#713B42] transition-colors duration-300 cursor-pointer whitespace-nowrap"
-                >
-                  Explore Art Programs
-                </button>
-                <button
-                  onClick={() => scrollTo('atelier-philosophy')}
-                  className="py-3 text-xs font-medium tracking-[0.06em] text-[#20201E] border-b border-[#B69A69] hover:border-[#713B42] hover:text-[#713B42] transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  Discover Our Philosophy
-                </button>
-              </motion.div>
-            </div>
-
-            <div className="hidden lg:flex items-center gap-8 pt-10 text-xs text-[#6B675E] border-t border-[#DCD4C6] mt-10">
+            <div className="flex flex-wrap items-center gap-6 pt-8 font-mono text-[11px] uppercase tracking-[0.12em] text-[#19191B]/75 border-t border-[#19191B]/20 mt-10">
               <span>Ages 4–17</span>
               <span aria-hidden="true">·</span>
               <span>Guardian-Safe Gallery</span>
               <span aria-hidden="true">·</span>
-              <span>Contemporary &amp; Classical Foundations</span>
+              <span>Studio &amp; Online</span>
             </div>
           </div>
 
-          <div className="lg:col-span-7 relative overflow-hidden bg-[#EAE4D8] min-h-[360px] sm:min-h-[480px] lg:min-h-[580px]">
-            <motion.img
-              style={{ y: heroImgY }}
-              initial={{ opacity: 0, scale: 1.05 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.1, ease: revealEase }}
-              src={IMG_HERO}
-              alt="Young artist painting on a large linen canvas in a sunlit minimalist art studio"
-              className="w-full h-full object-cover scale-105"
-            />
+          <div className="lg:col-span-6 relative flex justify-center">
+            <div className="relative w-full max-w-[540px] aspect-[4/4.3] overflow-hidden cave-arch-portal border-2 border-[#19191B] bg-[#F6F0E5]">
+              <motion.img
+                style={{ y: heroImgY }}
+                initial={{ opacity: 0, scale: 1.05 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.0, ease: revealEase }}
+                src={IMG_KIDS_PAVILION}
+                alt="Contemporary children's art pavilion with sculptural coral, lime, cobalt, and lavender arches"
+                className="w-full h-full object-cover scale-105"
+              />
+            </div>
           </div>
         </div>
+        <CaveDivider variant="cave-arch" bottomColor="#F6F0E5" className="-mb-px" />
       </section>
 
       {/* 2. INTRODUCTION — THE ART OF GROWING */}
@@ -375,7 +381,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
             transition={{ duration: 0.8, ease: revealEase }}
             className="lg:col-span-5"
           >
-            <div className="aspect-[3/4] overflow-hidden bg-[#EAE4D8]">
+            <div className="aspect-[3/4] overflow-hidden bg-[#ECE3D3]">
               <img
                 src={IMG_HANDS}
                 alt="Child hands mixing muted burgundy, sage, and ochre pigments on ceramic palette"
@@ -383,7 +389,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                 className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700"
               />
             </div>
-            <p className="mt-3 font-atelier italic text-sm text-[#6B675E]">
+            <p className="mt-3 font-atelier italic text-sm text-[#555049]">
               Fig. 01 — Material study in ochre, sage, and muted burgundy.
             </p>
           </motion.div>
@@ -395,19 +401,19 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
             transition={{ duration: 0.8, delay: 0.1, ease: revealEase }}
             className="lg:col-span-7"
           >
-            <p className="text-xs tracking-[0.16em] text-[#713B42] mb-4">
+            <p className="text-xs tracking-[0.16em] text-[#465BEA] mb-4">
               The Art of Growing
             </p>
-            <h2 className="font-atelier text-[clamp(2.2rem,3.6vw,3.4rem)] leading-[1.1] font-normal text-[#20201E] mb-6">
+            <h2 className="font-atelier text-[clamp(2.2rem,3.6vw,3.4rem)] leading-[1.1] font-normal text-[#19191B] mb-6">
               Creativity Is a Journey, <span className="italic">Not Just a Skill.</span>
             </h2>
-            <p className="text-[15px] text-[#524F49] leading-[1.85] max-w-xl mb-12">
+            <p className="text-[15px] text-[#555049] leading-[1.85] max-w-xl mb-12">
               At The Young Artists Atelier, children are never handed templates to imitate. They are
               welcomed into a quiet, luminous studio where authentic materials, patient mentorship,
               and thoughtful observation invite every student to think like a contemporary artist.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 border-t border-[#DCD4C6] pt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 border-t border-[#D8CBB6] pt-8">
               {[
                 { name: 'Imagination', note: 'Original concepts nurtured before technique is imposed.' },
                 { name: 'Independent Thinking', note: 'Room to weigh colour, scale, and artistic choices.' },
@@ -416,9 +422,9 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                 { name: 'Observation', note: 'Learning to notice shadow, proportion, and quiet detail.' },
                 { name: 'Experimentation', note: 'Embracing texture, layering, and happy studio accidents.' },
               ].map((pillar) => (
-                <div key={pillar.name} className="pb-4 border-b border-[#E5DEC9]">
-                  <h3 className="font-atelier text-xl text-[#20201E] mb-1">{pillar.name}</h3>
-                  <p className="text-xs text-[#6B675E] leading-relaxed">{pillar.note}</p>
+                <div key={pillar.name} className="pb-4 border-b border-[#ECE3D3]">
+                  <h3 className="font-atelier text-xl text-[#19191B] mb-1">{pillar.name}</h3>
+                  <p className="text-xs text-[#555049] leading-relaxed">{pillar.note}</p>
                 </div>
               ))}
             </div>
@@ -427,18 +433,18 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
       </section>
 
       {/* 3. ART PROGRAMS — CURATED EXPERIENCES */}
-      <section id="atelier-programs" className="bg-[#EFEAE0] border-y border-[#DCD4C6] py-20 lg:py-28">
+      <section id="atelier-programs" className="bg-[#F1EAE0] border-y border-[#D8CBB6] py-20 lg:py-28">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-8 border-b border-[#D6CEC0]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 pb-8 border-b border-[#D8CBB6]">
             <div>
-              <p className="text-xs tracking-[0.16em] text-[#713B42] mb-3">
+              <p className="text-xs tracking-[0.16em] text-[#465BEA] mb-3">
                 Curated Academy Curriculum
               </p>
-              <h2 className="font-atelier text-[clamp(2.2rem,3.8vw,3.5rem)] font-normal leading-[1.08] text-[#20201E]">
+              <h2 className="font-atelier text-[clamp(2.2rem,3.8vw,3.5rem)] font-normal leading-[1.08] text-[#19191B]">
                 Art Programs for Every Stage
               </h2>
             </div>
-            <p className="text-sm text-[#524F49] max-w-md leading-relaxed">
+            <p className="text-sm text-[#555049] max-w-md leading-relaxed">
               Six carefully paced studio pathways. Schedules, fees, and cohort openings are tailored
               by location and shared upon direct enquiry.
             </p>
@@ -457,7 +463,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                   className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
                 >
                   <div className={`lg:col-span-6 ${reversed ? 'lg:order-2' : ''}`}>
-                    <div className="overflow-hidden bg-[#E5DEC9] aspect-[4/3]">
+                    <div className="overflow-hidden bg-[#ECE3D3] aspect-[4/3]">
                       <img
                         src={program.image}
                         alt={program.imageAlt}
@@ -467,32 +473,32 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                     </div>
                   </div>
                   <div className={`lg:col-span-6 ${reversed ? 'lg:order-1 lg:pr-6' : 'lg:pl-6'}`}>
-                    <p className="text-xs tracking-[0.14em] text-[#713B42] mb-3 tabular-nums">
+                    <p className="text-xs tracking-[0.14em] text-[#465BEA] mb-3 tabular-nums">
                       {program.index} · {program.ageGroup}
                     </p>
-                    <h3 className="font-atelier text-3xl sm:text-4xl font-normal text-[#20201E] mb-4">
+                    <h3 className="font-atelier text-3xl sm:text-4xl font-normal text-[#19191B] mb-4">
                       {program.title}
                     </h3>
-                    <p className="text-[15px] text-[#524F49] leading-[1.8] mb-6 max-w-lg">
+                    <p className="text-[15px] text-[#555049] leading-[1.8] mb-6 max-w-lg">
                       {program.summary}
                     </p>
-                    <div className="space-y-2.5 text-xs text-[#20201E] border-t border-[#D6CEC0] pt-5 mb-7 max-w-lg">
+                    <div className="space-y-2.5 text-xs text-[#19191B] border-t border-[#D8CBB6] pt-5 mb-7 max-w-lg">
                       <p>
-                        <span className="text-[#6B675E]">Skills: </span>
+                        <span className="text-[#555049]">Skills: </span>
                         {program.skills.join(' · ')}
                       </p>
                       <p>
-                        <span className="text-[#6B675E]">Approach: </span>
+                        <span className="text-[#555049]">Approach: </span>
                         {program.approach}
                       </p>
                       <p>
-                        <span className="text-[#6B675E]">Duration: </span>
+                        <span className="text-[#555049]">Duration: </span>
                         {program.duration}
                       </p>
                     </div>
                     <button
                       onClick={() => setSelectedProgram(program)}
-                      className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-[#20201E] pb-1.5 border-b border-[#20201E] hover:text-[#713B42] hover:border-[#713B42] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-[#19191B] pb-1.5 border-b border-[#19191B] hover:text-[#465BEA] hover:border-[#465BEA] transition-colors cursor-pointer"
                     >
                       View Program
                       <ArrowRight size={14} />
@@ -508,18 +514,18 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
       {/* 4. THE ATELIER EXPERIENCE */}
       <section className="max-w-[1380px] mx-auto px-5 sm:px-10 py-20 lg:py-28">
         <div className="max-w-2xl mb-14">
-          <p className="text-xs tracking-[0.16em] text-[#713B42] mb-3">The Studio Space</p>
-          <h2 className="font-atelier text-[clamp(2.2rem,3.8vw,3.5rem)] leading-[1.08] font-normal text-[#20201E] mb-4">
+          <p className="text-xs tracking-[0.16em] text-[#465BEA] mb-3">The Studio Space</p>
+          <h2 className="font-atelier text-[clamp(2.2rem,3.8vw,3.5rem)] leading-[1.08] font-normal text-[#19191B] mb-4">
             More Than a Classroom. <span className="italic">A World of Creation.</span>
           </h2>
-          <p className="text-[15px] text-[#524F49] leading-[1.8]">
+          <p className="text-[15px] text-[#555049] leading-[1.8]">
             Warm limewash plaster, natural daylight, pale oak tables, cotton rag paper, and quiet
             exhibition walls foster focus and pride in every finished piece.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-8 overflow-hidden bg-[#EAE4D8] aspect-[16/10] lg:aspect-auto">
+          <div className="lg:col-span-8 overflow-hidden bg-[#ECE3D3] aspect-[16/10] lg:aspect-auto">
             <img
               src={IMG_INTERIOR}
               alt="Minimalist architectural children's art studio interior"
@@ -528,7 +534,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
             />
           </div>
           <div className="lg:col-span-4 flex flex-col gap-6">
-            <div className="overflow-hidden bg-[#EAE4D8] aspect-[4/3] flex-1">
+            <div className="overflow-hidden bg-[#ECE3D3] aspect-[4/3] flex-1">
               <img
                 src={IMG_WATERCOLOUR}
                 alt="Watercolour materials and botanical brushes on oak table"
@@ -536,7 +542,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="overflow-hidden bg-[#EAE4D8] aspect-[4/3] flex-1">
+            <div className="overflow-hidden bg-[#ECE3D3] aspect-[4/3] flex-1">
               <img
                 src={IMG_EXHIBITION}
                 alt="Gallery wall exhibiting framed student works"
@@ -549,30 +555,30 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
       </section>
 
       {/* 5. MEET THE ART MENTORS (Verified Real Instructors Only) */}
-      <section className="border-t border-[#DCD4C6] py-20 lg:py-24 bg-[#F5F1E9]">
+      <section className="border-t border-[#D8CBB6] py-20 lg:py-24 bg-[#F6F0E5]">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
-              <p className="text-xs tracking-[0.16em] text-[#713B42] mb-2">Faculty &amp; Mentors</p>
-              <h2 className="font-atelier text-[clamp(2rem,3.4vw,3.1rem)] font-normal text-[#20201E]">
+              <p className="text-xs tracking-[0.16em] text-[#465BEA] mb-2">Faculty &amp; Mentors</p>
+              <h2 className="font-atelier text-[clamp(2rem,3.4vw,3.1rem)] font-normal text-[#19191B]">
                 Meet the Art Mentors
               </h2>
             </div>
             <button
               onClick={() => navigate({ page: 'artists' })}
-              className="text-xs font-medium tracking-[0.06em] text-[#20201E] border-b border-[#B69A69] pb-1 cursor-pointer self-start sm:self-auto"
+              className="text-xs font-medium tracking-[0.06em] text-[#19191B] border-b border-[#C77A45] pb-1 cursor-pointer self-start sm:self-auto"
             >
               Browse Verified Artists
             </button>
           </div>
 
           {realMentors.length === 0 ? (
-            <div className="border border-[#DCD4C6] bg-[#EFEAE0]/60 px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="border border-[#D8CBB6] bg-[#F1EAE0]/60 px-8 py-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="max-w-xl">
-                <h3 className="font-atelier text-2xl text-[#20201E] mb-2">
+                <h3 className="font-atelier text-2xl text-[#19191B] mb-2">
                   Verified Faculty Roster Updating
                 </h3>
-                <p className="text-sm text-[#524F49] leading-relaxed">
+                <p className="text-sm text-[#555049] leading-relaxed">
                   To preserve complete transparency, The Young Artists Atelier displays only
                   admin-verified practicing artists and educators. Register through Artist
                   Onboarding to join our teaching faculty.
@@ -580,7 +586,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
               </div>
               <button
                 onClick={() => navigate({ page: 'artist-register' })}
-                className="px-6 py-3 bg-[#20201E] text-[#F5F1E9] text-xs font-medium tracking-[0.08em] hover:bg-[#713B42] transition-colors cursor-pointer shrink-0"
+                className="px-6 py-3 bg-[#19191B] text-[#F6F0E5] text-xs font-medium tracking-[0.08em] hover:bg-[#465BEA] transition-colors cursor-pointer shrink-0"
               >
                 Apply as a Mentor
               </button>
@@ -588,7 +594,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {realMentors.map((mentor) => (
-                <article key={mentor.id} className="flex flex-col justify-between border-t border-[#D6CEC0] pt-6">
+                <article key={mentor.id} className="flex flex-col justify-between border-t border-[#D8CBB6] pt-6">
                   <div>
                     <ArtCanvas
                       motif={mentor.artMotif || 'charcoal-study'}
@@ -597,17 +603,17 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                       aspectClass="aspect-[4/3]"
                       className="mb-5"
                     />
-                    <p className="text-xs text-[#713B42] mb-1.5">
+                    <p className="text-xs text-[#465BEA] mb-1.5">
                       Verified Mentor · {mentor.experienceYears} yrs teaching
                     </p>
-                    <h3 className="font-atelier text-2xl text-[#20201E] mb-2">{mentor.name}</h3>
-                    <p className="text-xs text-[#524F49] leading-relaxed mb-4 line-clamp-3">
+                    <h3 className="font-atelier text-2xl text-[#19191B] mb-2">{mentor.name}</h3>
+                    <p className="text-xs text-[#555049] leading-relaxed mb-4 line-clamp-3">
                       {mentor.bio}
                     </p>
                   </div>
                   <button
                     onClick={() => navigate({ page: 'artist-detail', slug: mentor.slug })}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#20201E] hover:text-[#713B42] cursor-pointer self-start"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#19191B] hover:text-[#465BEA] cursor-pointer self-start"
                   >
                     View Profile <ArrowUpRight size={14} />
                   </button>
@@ -619,21 +625,21 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
       </section>
 
       {/* 6. YOUNG ARTISTS GALLERY (Guardian-Consented & Moderated) */}
-      <section className="bg-[#EFEAE0] border-y border-[#DCD4C6] py-20 lg:py-28">
+      <section className="bg-[#F1EAE0] border-y border-[#D8CBB6] py-20 lg:py-28">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <div className="flex items-center gap-2 text-xs text-[#713B42] mb-3">
+              <div className="flex items-center gap-2 text-xs text-[#465BEA] mb-3">
                 <ShieldCheck size={15} />
                 <span>Parent-Consented &amp; Moderated Collection</span>
               </div>
-              <h2 className="font-atelier text-[clamp(2.2rem,3.6vw,3.4rem)] font-normal text-[#20201E]">
+              <h2 className="font-atelier text-[clamp(2.2rem,3.6vw,3.4rem)] font-normal text-[#19191B]">
                 Young Artists Gallery
               </h2>
             </div>
             <button
               onClick={() => setSubmitOpen((v) => !v)}
-              className="px-6 py-3 bg-[#713B42] text-[#F5F1E9] text-xs font-medium tracking-[0.08em] hover:bg-[#5B2E34] transition-colors cursor-pointer whitespace-nowrap self-start md:self-auto"
+              className="px-6 py-3 bg-[#465BEA] text-[#F6F0E5] text-xs font-medium tracking-[0.08em] hover:bg-[#3548C9] transition-colors cursor-pointer whitespace-nowrap self-start md:self-auto"
             >
               {submitOpen ? 'Close Submission Form' : 'Submit Student Artwork'}
             </button>
@@ -643,18 +649,18 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
           {submitOpen && (
             <form
               onSubmit={handleSubmit}
-              className="mb-12 bg-[#F5F1E9] border border-[#D6CEC0] p-7 sm:p-9 max-w-3xl space-y-5"
+              className="mb-12 bg-[#F6F0E5] border border-[#D8CBB6] p-7 sm:p-9 max-w-3xl space-y-5"
             >
-              <h3 className="font-atelier text-2xl text-[#20201E]">
+              <h3 className="font-atelier text-2xl text-[#19191B]">
                 Parent / Guardian Artwork Submission
               </h3>
-              <p className="text-xs text-[#524F49] leading-relaxed">
+              <p className="text-xs text-[#555049] leading-relaxed">
                 For children’s privacy, no surnames or contact details are ever published. Approved
                 works display only the artist’s first name or studio alias and age band.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#20201E] mb-1.5">
+                  <label className="block text-xs font-medium text-[#19191B] mb-1.5">
                     Artist First Name or Alias *
                   </label>
                   <input
@@ -662,15 +668,15 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                     maxLength={40}
                     value={childFirstName}
                     onChange={(e) => setChildFirstName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEC0] text-sm"
+                    className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#20201E] mb-1.5">Age Band</label>
+                  <label className="block text-xs font-medium text-[#19191B] mb-1.5">Age Band</label>
                   <select
                     value={ageBand}
                     onChange={(e) => setAgeBand(e.target.value as KidsEntryItem['ageBand'])}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEC0] text-sm"
+                    className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm"
                   >
                     <option value="4-6">4–6 years</option>
                     <option value="7-9">7–9 years</option>
@@ -679,7 +685,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#20201E] mb-1.5">
+                  <label className="block text-xs font-medium text-[#19191B] mb-1.5">
                     Artwork Title *
                   </label>
                   <input
@@ -687,28 +693,28 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                     maxLength={120}
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEC0] text-sm"
+                    className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#20201E] mb-1.5">
+                  <label className="block text-xs font-medium text-[#19191B] mb-1.5">
                     Showcase / Series
                   </label>
                   <input
                     maxLength={120}
                     value={challengeName}
                     onChange={(e) => setChallengeName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEC0] text-sm"
+                    className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#20201E] mb-1.5">
+                  <label className="block text-xs font-medium text-[#19191B] mb-1.5">
                     Visual Study Motif
                   </label>
                   <select
                     value={artMotif}
                     onChange={(e) => setArtMotif(e.target.value as ArtMotif)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEC0] text-sm"
+                    className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm"
                   >
                     <option value="botanical-wash">Botanical Watercolour</option>
                     <option value="abstract-ochre">Abstract Ochre</option>
@@ -718,11 +724,11 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#20201E] mb-1.5">Palette</label>
+                  <label className="block text-xs font-medium text-[#19191B] mb-1.5">Palette</label>
                   <select
                     value={palette}
                     onChange={(e) => setPalette(e.target.value as PaletteKey)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-[#D6CEC0] text-sm"
+                    className="w-full px-3.5 py-2.5 bg-white border border-[#D8CBB6] text-sm"
                   >
                     <option value="forest">Sage &amp; Forest</option>
                     <option value="cave-gold">Antique Gold</option>
@@ -732,12 +738,12 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                   </select>
                 </div>
               </div>
-              <label className="flex items-start gap-2.5 text-xs text-[#20201E] cursor-pointer leading-relaxed">
+              <label className="flex items-start gap-2.5 text-xs text-[#19191B] cursor-pointer leading-relaxed">
                 <input
                   type="checkbox"
                   checked={parentalConsent}
                   onChange={(e) => setParentalConsent(e.target.checked)}
-                  className="mt-0.5 accent-[#713B42]"
+                  className="mt-0.5 accent-[#465BEA]"
                 />
                 <span>
                   I confirm I am the parent or legal guardian and consent to display this artwork
@@ -745,7 +751,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                 </span>
               </label>
               {submitMsg && (
-                <p className="text-xs font-medium text-[#713B42] flex items-center gap-1.5">
+                <p className="text-xs font-medium text-[#465BEA] flex items-center gap-1.5">
                   <CheckCircle2 size={14} />
                   {submitMsg}
                 </p>
@@ -753,7 +759,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-6 py-3 bg-[#20201E] text-[#F5F1E9] text-xs font-medium tracking-[0.08em] cursor-pointer disabled:opacity-60"
+                className="px-6 py-3 bg-[#19191B] text-[#F6F0E5] text-xs font-medium tracking-[0.08em] cursor-pointer disabled:opacity-60"
               >
                 {submitting ? 'Submitting...' : user ? 'Submit for Moderation' : 'Sign In as Guardian'}
               </button>
@@ -761,15 +767,15 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
           )}
 
           {/* Subtle Gallery Filter Strip */}
-          <div className="flex items-center gap-6 overflow-x-auto pb-4 mb-10 border-b border-[#D6CEC0] text-xs">
+          <div className="flex items-center gap-6 overflow-x-auto pb-4 mb-10 border-b border-[#D8CBB6] text-xs">
             {['All', 'Imagination', 'Colour', 'Nature', 'Kids Artwork'].map((f) => (
               <button
                 key={f}
                 onClick={() => setGalleryFilter(f)}
                 className={`pb-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   galleryFilter === f
-                    ? 'text-[#20201E] font-semibold border-b border-[#713B42]'
-                    : 'text-[#6B675E] hover:text-[#20201E]'
+                    ? 'text-[#19191B] font-semibold border-b border-[#465BEA]'
+                    : 'text-[#555049] hover:text-[#19191B]'
                 }`}
               >
                 {f}
@@ -782,7 +788,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
               <button
                 key={item.id}
                 onClick={() => setSelectedArtwork(item)}
-                className="break-inside-avoid block w-full text-left group cursor-pointer bg-[#F5F1E9] p-4 border border-[#E2DACB]"
+                className="break-inside-avoid block w-full text-left group cursor-pointer bg-[#F6F0E5] p-4 border border-[#E2DACB]"
               >
                 <div className="overflow-hidden">
                   <div className="transition-transform duration-700 group-hover:scale-[1.03]">
@@ -796,10 +802,10 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                   </div>
                 </div>
                 <div className="pt-4">
-                  <h3 className="font-atelier text-xl text-[#20201E] group-hover:text-[#713B42] transition-colors">
+                  <h3 className="font-atelier text-xl text-[#19191B] group-hover:text-[#465BEA] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#6B675E] mt-1">
+                  <p className="text-xs text-[#555049] mt-1">
                     {item.artistLabel}
                     {item.ageBand ? ` · ${item.ageBand}` : ''}
                     {' · '}
@@ -814,22 +820,22 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
 
       {/* 7. WORKSHOPS & EXPERIENCES (Connected to Real Booking System) */}
       <section className="max-w-[1380px] mx-auto px-5 sm:px-10 py-20 lg:py-28">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 pb-6 border-b border-[#DCD4C6]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 pb-6 border-b border-[#D8CBB6]">
           <div>
-            <p className="text-xs tracking-[0.16em] text-[#713B42] mb-2">Calendar &amp; Experiences</p>
-            <h2 className="font-atelier text-[clamp(2.2rem,3.6vw,3.4rem)] font-normal text-[#20201E]">
+            <p className="text-xs tracking-[0.16em] text-[#465BEA] mb-2">Calendar &amp; Experiences</p>
+            <h2 className="font-atelier text-[clamp(2.2rem,3.6vw,3.4rem)] font-normal text-[#19191B]">
               Workshops &amp; Seasonal Sessions
             </h2>
           </div>
           <button
             onClick={() => navigate({ page: 'workshops' })}
-            className="text-xs font-medium tracking-[0.06em] text-[#20201E] border-b border-[#B69A69] pb-1 cursor-pointer self-start md:self-auto"
+            className="text-xs font-medium tracking-[0.06em] text-[#19191B] border-b border-[#C77A45] pb-1 cursor-pointer self-start md:self-auto"
           >
             View Full Booking Calendar
           </button>
         </div>
 
-        <div className="divide-y divide-[#DCD4C6] border-b border-[#DCD4C6]">
+        <div className="divide-y divide-[#D8CBB6] border-b border-[#D8CBB6]">
           {atelierWorkshops.map((ws) => {
             const seatsLeft = Math.max(0, ws.capacity - ws.bookedSeats);
             return (
@@ -837,26 +843,26 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                 key={ws.id}
                 className="py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
               >
-                <div className="md:col-span-3 text-xs text-[#6B675E] tabular-nums space-y-1">
-                  <p className="text-[#20201E] font-medium">{ws.dateStr}</p>
+                <div className="md:col-span-3 text-xs text-[#555049] tabular-nums space-y-1">
+                  <p className="text-[#19191B] font-medium">{ws.dateStr}</p>
                   <p>
                     {ws.startTime}–{ws.endTime} · {ws.format}
                   </p>
                 </div>
                 <div className="md:col-span-5">
-                  <h3 className="font-atelier text-2xl text-[#20201E] mb-1">{ws.title}</h3>
-                  <p className="text-xs text-[#6B675E]">
+                  <h3 className="font-atelier text-2xl text-[#19191B] mb-1">{ws.title}</h3>
+                  <p className="text-xs text-[#555049]">
                     {ws.ageGroup} · {ws.venue}
                   </p>
                 </div>
                 <div className="md:col-span-2 text-xs tabular-nums">
-                  <p className="font-mono text-[#20201E]">{formatMoney(ws.price, ws.currency)}</p>
-                  <p className="text-[#929B85] mt-0.5">{seatsLeft} seats left</p>
+                  <p className="font-mono text-[#19191B]">{formatMoney(ws.price, ws.currency)}</p>
+                  <p className="text-[#465BEA] mt-0.5">{seatsLeft} seats left</p>
                 </div>
                 <div className="md:col-span-2 flex md:justify-end">
                   <button
                     onClick={() => navigate({ page: 'workshop-detail', id: ws.id })}
-                    className="px-5 py-2.5 border border-[#20201E] text-xs font-medium tracking-[0.06em] text-[#20201E] hover:bg-[#20201E] hover:text-[#F5F1E9] transition-colors cursor-pointer whitespace-nowrap"
+                    className="px-5 py-2.5 border border-[#19191B] text-xs font-medium tracking-[0.06em] text-[#19191B] hover:bg-[#19191B] hover:text-[#F6F0E5] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     Book Experience
                   </button>
@@ -868,25 +874,25 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
       </section>
 
       {/* 8. PARENT TESTIMONIALS (Authentic Published Reviews Only) */}
-      <section className="border-t border-[#DCD4C6] bg-[#EFEAE0]/70 py-20 lg:py-24">
+      <section className="border-t border-[#D8CBB6] bg-[#F1EAE0]/70 py-20 lg:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-10 text-center">
-          <p className="text-xs tracking-[0.16em] text-[#713B42] mb-3">Family Reflections</p>
-          <h2 className="font-atelier text-[clamp(2rem,3.4vw,3.1rem)] font-normal text-[#20201E] mb-10">
+          <p className="text-xs tracking-[0.16em] text-[#465BEA] mb-3">Family Reflections</p>
+          <h2 className="font-atelier text-[clamp(2rem,3.4vw,3.1rem)] font-normal text-[#19191B] mb-10">
             Parent &amp; Student Voices
           </h2>
 
           {parentReviews.length === 0 ? (
-            <div className="max-w-xl mx-auto py-8 border-y border-[#D6CEC0] space-y-4">
-              <p className="font-atelier italic text-2xl text-[#20201E]">
+            <div className="max-w-xl mx-auto py-8 border-y border-[#D8CBB6] space-y-4">
+              <p className="font-atelier italic text-2xl text-[#19191B]">
                 Every reflection published here belongs to a verified Painting Cave family.
               </p>
-              <p className="text-xs text-[#6B675E] leading-relaxed">
+              <p className="text-xs text-[#555049] leading-relaxed">
                 We never publish fabricated testimonials or artificial ratings. Visit our Community
                 Hub after attending a session to share your family’s genuine experience.
               </p>
               <button
                 onClick={() => navigate({ page: 'community' })}
-                className="text-xs font-medium tracking-[0.08em] text-[#713B42] border-b border-[#713B42] pb-0.5 cursor-pointer"
+                className="text-xs font-medium tracking-[0.08em] text-[#465BEA] border-b border-[#465BEA] pb-0.5 cursor-pointer"
               >
                 Share a Verified Review
               </button>
@@ -894,11 +900,11 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-left">
               {parentReviews.slice(0, 3).map((rev) => (
-                <blockquote key={rev.id} className="border-t border-[#B69A69] pt-6">
-                  <p className="font-atelier italic text-xl text-[#20201E] leading-relaxed mb-4">
+                <blockquote key={rev.id} className="border-t border-[#C77A45] pt-6">
+                  <p className="font-atelier italic text-xl text-[#19191B] leading-relaxed mb-4">
                     “{rev.comment}”
                   </p>
-                  <footer className="text-xs text-[#6B675E]">
+                  <footer className="text-xs text-[#555049]">
                     {rev.userName} · Verified Member
                   </footer>
                 </blockquote>
@@ -909,27 +915,29 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
       </section>
 
       {/* 9. FINAL CTA */}
-      <section className="bg-[#20201E] text-[#F5F1E9] py-20 lg:py-28">
-        <div className="max-w-[920px] mx-auto px-5 sm:px-10 text-center">
-          <p className="text-xs tracking-[0.18em] text-[#B69A69] mb-4">
-            The Young Artists Atelier
-          </p>
-          <h2 className="font-atelier text-[clamp(2.4rem,4.4vw,4rem)] font-normal leading-[1.08] mb-5">
-            Every Great Artist Begins With <span className="italic">Imagination.</span>
+      <section className="relative bg-[#19191B] text-[#F6F0E5] py-24 lg:py-32 overflow-hidden">
+        <div className="max-w-[960px] mx-auto px-5 sm:px-10 text-center">
+          <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#D5F16A] mb-5">
+            <CaveStarMark color="#D5F16A" size={14} />
+            <span>The Kids Cave · Young Artists Atelier</span>
+          </div>
+          <h2 className="font-cave text-[clamp(2.4rem,5vw,4.4rem)] font-extrabold leading-[0.98] tracking-[-0.03em] mb-6 uppercase">
+            Every Great Artist Begins With{' '}
+            <span className="font-atelier italic font-normal normal-case text-[#FF6655]">Imagination.</span>
           </h2>
-          <p className="text-[15px] text-[#CFC9BC] leading-[1.8] max-w-lg mx-auto mb-10">
-            Give your child the space, guidance and inspiration to create something extraordinary.
+          <p className="text-[15px] text-[#F6F0E5]/75 leading-[1.8] max-w-lg mx-auto mb-10">
+            Give your child the space, guidance and fearless colour to create something unforgettable.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={() => scrollTo('atelier-programs')}
-              className="px-7 py-3.5 bg-[#F5F1E9] text-[#20201E] text-xs font-semibold tracking-[0.08em] hover:bg-[#B69A69] transition-colors cursor-pointer whitespace-nowrap"
+              className="px-8 py-4 bg-[#D5F16A] text-[#19191B] text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#FF6655] hover:text-[#F6F0E5] transition-colors cursor-pointer whitespace-nowrap"
             >
               Explore Our Programs
             </button>
             <button
               onClick={() => navigate({ page: 'workshops' })}
-              className="px-7 py-3.5 border border-[#F5F1E9]/45 text-[#F5F1E9] text-xs font-medium tracking-[0.08em] hover:border-[#F5F1E9] transition-colors cursor-pointer whitespace-nowrap"
+              className="px-8 py-4 border-2 border-[#F6F0E5]/50 text-[#F6F0E5] text-xs font-bold uppercase tracking-[0.12em] hover:border-[#D5F16A] hover:text-[#D5F16A] transition-colors cursor-pointer whitespace-nowrap"
             >
               Book a Creative Experience
             </button>
@@ -940,14 +948,14 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
       {/* PROGRAM DOSSIER MODAL */}
       {selectedProgram && (
         <div
-          className="fixed inset-0 z-50 bg-[#20201E]/65 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#19191B]/65 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setSelectedProgram(null)}
         >
           <div
-            className="bg-[#F5F1E9] max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[#D6CEC0]"
+            className="bg-[#F6F0E5] max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[#D8CBB6]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-[16/9] overflow-hidden bg-[#E5DEC9]">
+            <div className="relative aspect-[16/9] overflow-hidden bg-[#ECE3D3]">
               <img
                 src={selectedProgram.image}
                 alt={selectedProgram.imageAlt}
@@ -956,21 +964,21 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
               <button
                 onClick={() => setSelectedProgram(null)}
                 aria-label="Close modal"
-                className="absolute top-4 right-4 p-2 bg-[#F5F1E9]/90 text-[#20201E] cursor-pointer"
+                className="absolute top-4 right-4 p-2 bg-[#F6F0E5]/90 text-[#19191B] cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
             <div className="p-8 space-y-5">
-              <p className="text-xs tracking-[0.14em] text-[#713B42]">
+              <p className="text-xs tracking-[0.14em] text-[#465BEA]">
                 Program {selectedProgram.index} · {selectedProgram.ageGroup}
               </p>
-              <h3 className="font-atelier text-3xl text-[#20201E]">{selectedProgram.title}</h3>
-              <p className="text-sm text-[#524F49] leading-[1.8]">{selectedProgram.summary}</p>
-              <div className="border-t border-[#DCD4C6] pt-4 text-xs space-y-2 text-[#20201E]">
-                <p><span className="text-[#6B675E]">Skills Covered: </span>{selectedProgram.skills.join(' · ')}</p>
-                <p><span className="text-[#6B675E]">Learning Approach: </span>{selectedProgram.approach}</p>
-                <p><span className="text-[#6B675E]">Schedule &amp; Fees: </span>{selectedProgram.duration}</p>
+              <h3 className="font-atelier text-3xl text-[#19191B]">{selectedProgram.title}</h3>
+              <p className="text-sm text-[#555049] leading-[1.8]">{selectedProgram.summary}</p>
+              <div className="border-t border-[#D8CBB6] pt-4 text-xs space-y-2 text-[#19191B]">
+                <p><span className="text-[#555049]">Skills Covered: </span>{selectedProgram.skills.join(' · ')}</p>
+                <p><span className="text-[#555049]">Learning Approach: </span>{selectedProgram.approach}</p>
+                <p><span className="text-[#555049]">Schedule &amp; Fees: </span>{selectedProgram.duration}</p>
               </div>
               <div className="flex flex-wrap gap-3 pt-3">
                 <button
@@ -978,7 +986,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                     setSelectedProgram(null);
                     navigate({ page: 'contact' });
                   }}
-                  className="px-6 py-3 bg-[#20201E] text-[#F5F1E9] text-xs font-medium tracking-[0.08em] cursor-pointer"
+                  className="px-6 py-3 bg-[#19191B] text-[#F6F0E5] text-xs font-medium tracking-[0.08em] cursor-pointer"
                 >
                   Enquire About Enrollment
                 </button>
@@ -987,7 +995,7 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
                     setSelectedProgram(null);
                     navigate({ page: 'workshops' });
                   }}
-                  className="px-6 py-3 border border-[#20201E] text-[#20201E] text-xs font-medium tracking-[0.08em] cursor-pointer"
+                  className="px-6 py-3 border border-[#19191B] text-[#19191B] text-xs font-medium tracking-[0.08em] cursor-pointer"
                 >
                   View Upcoming Workshops
                 </button>
@@ -1000,17 +1008,17 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
       {/* ARTWORK DETAIL LIGHTBOX */}
       {selectedArtwork && (
         <div
-          className="fixed inset-0 z-50 bg-[#20201E]/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#19191B]/75 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setSelectedArtwork(null)}
         >
           <div
-            className="bg-[#F5F1E9] max-w-xl w-full p-6 sm:p-8 border border-[#D6CEC0] relative"
+            className="bg-[#F6F0E5] max-w-xl w-full p-6 sm:p-8 border border-[#D8CBB6] relative"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSelectedArtwork(null)}
               aria-label="Close artwork"
-              className="absolute top-4 right-4 p-2 text-[#20201E] cursor-pointer"
+              className="absolute top-4 right-4 p-2 text-[#19191B] cursor-pointer"
             >
               <X size={18} />
             </button>
@@ -1022,13 +1030,13 @@ export const YoungArtistsAtelierPage: React.FC<YoungArtistsAtelierPageProps> = (
               aspectClass="aspect-[4/3]"
               className="mb-5"
             />
-            <p className="text-xs text-[#713B42] mb-1">
+            <p className="text-xs text-[#465BEA] mb-1">
               {selectedArtwork.category}
               {selectedArtwork.ageBand ? ` · ${selectedArtwork.ageBand}` : ''}
             </p>
-            <h3 className="font-atelier text-3xl text-[#20201E] mb-1">{selectedArtwork.title}</h3>
-            <p className="text-xs text-[#524F49] mb-3">Artist: {selectedArtwork.artistLabel}</p>
-            <p className="text-xs text-[#6B675E] leading-relaxed">{selectedArtwork.note}</p>
+            <h3 className="font-atelier text-3xl text-[#19191B] mb-1">{selectedArtwork.title}</h3>
+            <p className="text-xs text-[#555049] mb-3">Artist: {selectedArtwork.artistLabel}</p>
+            <p className="text-xs text-[#555049] leading-relaxed">{selectedArtwork.note}</p>
           </div>
         </div>
       )}

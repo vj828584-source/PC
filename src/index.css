@@ -1,51 +1,57 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-cave: "Syne", "Manrope", system-ui, sans-serif;
+  --font-display: "Syne", "Cormorant Garamond", system-ui, sans-serif;
   --font-atelier: "Cormorant Garamond", Georgia, serif;
-  --font-fraunces: "Fraunces", Georgia, serif;
-  --font-manrope: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-sans: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-manrope: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Signature Painting Cave Luxury Palette */
-  --color-ivory: #F5F1E9;
-  --color-paper: #F5F1E9;
-  --color-limestone: #ECE5D9;
-  --color-sand: #D8C7AE;
-  --color-parchment: #D8C7AE;
-  --color-charcoal: #20201E;
-  --color-ink: #20201E;
-  --color-cave-brown: #46382E;
-  --color-muted: #5B554D;
-  --color-gold: #B69A69;
-  --color-burgundy: #713B42;
-  --color-sage: #929B85;
-  --color-terracotta: #B96D51;
+  /* The Living Art Cave — Experimental Colour System */
+  --color-ink: #19191B;
+  --color-canvas: #F6F0E5;
+  --color-coral: #FF6655;
+  --color-cobalt: #465BEA;
+  --color-lime: #D5F16A;
+  --color-clay: #C77A45;
+  --color-lavender: #B9A7E8;
 
-  /* Legacy alias mappings harmonized into the cave palette */
-  --color-ochre: #B69A69;
-  --color-ochre-light: #F1EADF;
-  --color-cerulean: #46382E;
-  --color-vermilion: #B96D51;
-  --color-forest: #4E5B47;
+  /* Supporting Neutral Aliases */
+  --color-ivory: #F6F0E5;
+  --color-paper: #F6F0E5;
+  --color-limestone: #ECE3D3;
+  --color-sand: #D8CBB6;
+  --color-parchment: #D8CBB6;
+  --color-charcoal: #19191B;
+  --color-cave-brown: #2D2622;
+  --color-muted: #555049;
+  --color-gold: #C77A45;
+  --color-burgundy: #FF6655;
+  --color-sage: #465BEA;
+  --color-terracotta: #C77A45;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-ivory);
-    color: var(--color-charcoal);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
     font-family: var(--font-manrope);
   }
 
   body {
-    background-color: var(--color-ivory);
-    color: var(--color-charcoal);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
     overflow-x: hidden;
   }
 
-  h1, h2, h3, .font-display, .font-atelier {
+  h1, h2, h3, .font-display, .font-cave {
+    font-family: var(--font-cave);
+    text-wrap: balance;
+  }
+
+  .font-atelier {
     font-family: var(--font-atelier);
     text-wrap: balance;
   }
@@ -59,40 +65,94 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-burgundy);
+    outline: 2px solid var(--color-cobalt);
     outline-offset: 2px;
   }
 }
 
-.paper-grain {
-  background-image: radial-gradient(rgba(32, 32, 30, 0.03) 1px, transparent 0);
-  background-size: 26px 26px;
-}
-
-.cave-ambient-glow {
-  background-image:
-    radial-gradient(ellipse 60% 45% at 22% 18%, rgba(182, 154, 105, 0.16), transparent 65%),
-    radial-gradient(ellipse 55% 40% at 80% 78%, rgba(185, 109, 81, 0.1), transparent 65%);
-}
-
-.cave-arch-frame {
+/* Organic Cave & Living Paint Shapes */
+.cave-arch-portal {
   border-top-left-radius: 999px;
   border-top-right-radius: 999px;
 }
 
-.brush-underline {
-  position: relative;
-  display: inline-block;
+.cave-organic-mask {
+  border-radius: 58% 42% 46% 54% / 52% 48% 52% 48%;
 }
-.brush-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.06em;
-  height: 1.5px;
-  background: linear-gradient(90deg, #B69A69 0%, #B96D51 55%, #713B42 100%);
-  opacity: 0.9;
+
+.cave-blob-alt {
+  border-radius: 44% 56% 58% 42% / 46% 54% 46% 54%;
+}
+
+.living-grain {
+  background-image: radial-gradient(rgba(25, 25, 27, 0.045) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.cave-spotlight {
+  background-image:
+    radial-gradient(ellipse 52% 42% at 18% 22%, rgba(255, 102, 85, 0.22), transparent 62%),
+    radial-gradient(ellipse 48% 40% at 84% 28%, rgba(70, 91, 234, 0.26), transparent 62%),
+    radial-gradient(ellipse 46% 38% at 52% 84%, rgba(213, 241, 106, 0.14), transparent 62%);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-1.4deg);
+  }
+}
+
+@keyframes livingRibbon {
+  0%, 100% {
+    transform: translate3d(-1.5%, 0, 0);
+  }
+  50% {
+    transform: translate3d(1.5%, 0, 0);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 11s ease-in-out infinite;
+}
+
+.animate-living-ribbon {
+  animation: livingRibbon 14s ease-in-out infinite;
+}
+
+.animate-slow-spin {
+  animation: slowSpin 38s linear infinite;
+}
+
+@media (pointer: fine) {
+  .has-art-cursor a,
+  .has-art-cursor button {
+    cursor: pointer;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

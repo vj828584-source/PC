@@ -1,0 +1,6 @@
+{
+  "name": "Painting Cave",
+  "description": "Enter the Cave. Discover Your Creativity. A global art gallery, artist portfolio network, workshop marketplace, online art school, kids creative universe, and live caricature platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

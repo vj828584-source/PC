@@ -1,0 +1,360 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator account registry document keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "grantedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user account profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["customer", "artist", "parent", "student"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "ArtistProfile": {
+      "title": "ArtistProfile",
+      "description": "Public artist portfolio profile (no private PII).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 120 },
+        "headline": { "type": "string", "maxLength": 160 },
+        "bio": { "type": "string", "maxLength": 2000 },
+        "experienceYears": { "type": "integer" },
+        "specializations": { "type": "array" },
+        "skills": { "type": "array" },
+        "workshopsOffered": { "type": "array" },
+        "onlineTeaching": { "type": "boolean" },
+        "offlineTeaching": { "type": "boolean" },
+        "website": { "type": "string", "maxLength": 400 },
+        "instagram": { "type": "string", "maxLength": 200 },
+        "introVideoUrl": { "type": "string", "maxLength": 400 },
+        "palette": { "type": "string", "maxLength": 40 },
+        "artMotif": { "type": "string", "maxLength": 40 },
+        "verified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "slug", "name", "location", "bio", "experienceYears", "specializations", "onlineTeaching", "offlineTeaching", "verified", "status", "createdAt", "updatedAt"]
+    },
+    "ArtistApplication": {
+      "title": "ArtistApplication",
+      "description": "Private artist contact details isolated from public portfolio.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "artistId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "artistId", "fullName", "email", "phone", "status", "createdAt", "updatedAt"]
+    },
+    "Artwork": {
+      "title": "Artwork",
+      "description": "Gallery artwork published by artists and moderated by admins.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "artistId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "artistName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "medium": { "type": "string", "maxLength": 120 },
+        "dimensions": { "type": "string", "maxLength": 80 },
+        "collectionName": { "type": "string", "maxLength": 100 },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "INR", "EUR", "GBP"] },
+        "available": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 1500 },
+        "artMotif": { "type": "string", "maxLength": 40 },
+        "palette": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "artistId", "artistName", "title", "category", "medium", "dimensions", "price", "currency", "available", "description", "artMotif", "palette", "status", "createdAt", "updatedAt"]
+    },
+    "Workshop": {
+      "title": "Workshop",
+      "description": "Bookable online or offline art workshop listing.",
+      "type": "object",
+      "properties": {
+        "instructorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instructorName": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "dateStr": { "type": "string", "maxLength": 40 },
+        "startTime": { "type": "string", "maxLength": 20 },
+        "endTime": { "type": "string", "maxLength": 20 },
+        "venue": { "type": "string", "maxLength": 180 },
+        "format": { "type": "string", "enum": ["online", "offline", "hybrid"] },
+        "ageGroup": { "type": "string", "maxLength": 60 },
+        "skillLevel": { "type": "string", "enum": ["All Levels", "Beginner", "Intermediate", "Advanced"] },
+        "materials": { "type": "string", "maxLength": 600 },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "INR", "EUR", "GBP"] },
+        "capacity": { "type": "integer" },
+        "bookedSeats": { "type": "integer" },
+        "cancellationPolicy": { "type": "string", "maxLength": 500 },
+        "artMotif": { "type": "string", "maxLength": 40 },
+        "palette": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending", "published", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["instructorId", "instructorName", "title", "category", "description", "dateStr", "startTime", "endTime", "venue", "format", "ageGroup", "skillLevel", "price", "currency", "capacity", "bookedSeats", "status", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Workshop booking reservation with PII isolated to owner, instructor, and admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workshopId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workshopTitle": { "type": "string", "maxLength": 140 },
+        "instructorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateStr": { "type": "string", "maxLength": 40 },
+        "participantsCount": { "type": "integer" },
+        "participantName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "participantEmail": { "type": "string", "maxLength": 160 },
+        "participantPhone": { "type": "string", "maxLength": 30 },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "INR", "EUR", "GBP"] },
+        "status": { "type": "string", "enum": ["pending_payment", "confirmed", "cancelled", "refund_requested", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "workshopId", "workshopTitle", "instructorId", "dateStr", "participantsCount", "participantName", "participantEmail", "totalAmount", "currency", "status", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Online Art School structured course.",
+      "type": "object",
+      "properties": {
+        "instructorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instructorName": { "type": "string", "maxLength": 100 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "outcomes": { "type": "array" },
+        "lessonsCount": { "type": "integer" },
+        "durationLabel": { "type": "string", "maxLength": 40 },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "All Levels"] },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "INR", "EUR", "GBP"] },
+        "liveSchedule": { "type": "string", "maxLength": 120 },
+        "artMotif": { "type": "string", "maxLength": 40 },
+        "palette": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending", "published", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["instructorId", "instructorName", "title", "category", "description", "lessonsCount", "durationLabel", "difficulty", "price", "currency", "status", "createdAt", "updatedAt"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Student online course enrollment and lesson progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseTitle": { "type": "string", "maxLength": 140 },
+        "completedLessons": { "type": "array" },
+        "progressPercent": { "type": "integer" },
+        "certificateIssued": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseId", "courseTitle", "completedLessons", "progressPercent", "certificateIssued", "status", "createdAt", "updatedAt"]
+    },
+    "KidsEntry": {
+      "title": "KidsEntry",
+      "description": "Guardian-submitted kids artwork with parental consent and zero child PII.",
+      "type": "object",
+      "properties": {
+        "guardianUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "childFirstName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "ageBand": { "type": "string", "enum": ["4-6", "7-9", "10-12", "13-15"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "challengeName": { "type": "string", "maxLength": 120 },
+        "parentalConsent": { "type": "boolean" },
+        "artMotif": { "type": "string", "maxLength": 40 },
+        "palette": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["guardianUid", "childFirstName", "ageBand", "title", "parentalConsent", "artMotif", "palette", "status", "createdAt", "updatedAt"]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Caricature, live event quote, or artist commission enquiry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceType": { "type": "string", "maxLength": 80 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 160 },
+        "guestCount": { "type": "integer" },
+        "budgetRange": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "quoted", "booked", "closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "serviceType", "name", "email", "notes", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Moderated review for an artist, workshop, or course.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "targetType": { "type": "string", "enum": ["artist", "workshop", "course"] },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["published", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "targetType", "targetId", "rating", "comment", "status", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Workshop and course discount code managed by admins.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "percentOff": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "percentOff", "active", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Contact form message or workshop waitlist signup.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "type": { "type": "string", "enum": ["contact", "waitlist"] },
+        "status": { "type": "string", "enum": ["new", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "email", "subject", "message", "type", "status", "createdAt"]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "User-saved artist, artwork, workshop, or course.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["artist", "artwork", "workshop", "course"] },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetType", "targetId", "title", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin role registry."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated to owner and admin."
+    },
+    "/artists/{artistId}": {
+      "schema": { "$ref": "#/entities/ArtistProfile" },
+      "description": "Public artist portfolio directory."
+    },
+    "/artistApplications/{appId}": {
+      "schema": { "$ref": "#/entities/ArtistApplication" },
+      "description": "Private artist contact details and approval queue."
+    },
+    "/artworks/{artworkId}": {
+      "schema": { "$ref": "#/entities/Artwork" },
+      "description": "Moderated gallery artwork collection."
+    },
+    "/workshops/{workshopId}": {
+      "schema": { "$ref": "#/entities/Workshop" },
+      "description": "Online and offline workshop marketplace."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Workshop bookings with PII protection."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Online Art School courses."
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Student enrollments and lesson completion tracking."
+    },
+    "/kidsEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/KidsEntry" },
+      "description": "Moderated guardian-consented kids artwork."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Live art, caricature, and artist enquiries."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Moderated community reviews."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount codes for workshops and courses."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Contact messages and workshop waitlists."
+    },
+    "/savedItems/{saveId}": {
+      "schema": { "$ref": "#/entities/SavedItem" },
+      "description": "User wishlists and saved artists/courses."
+    }
+  }
+}

@@ -1,0 +1,696 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Global Hardened Primitives
+    // ------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlug(id) {
+      return id is string && id.size() >= 2 && id.size() <= 80 && id.matches('^[a-z0-9\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'vj828584@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidStringArray(data, key, maxItems) {
+      return (key in data) && data[key] is list && data[key].size() <= maxItems &&
+        (data[key].size() == 0 || (data[key][0] is string && data[key][0].size() <= 80));
+    }
+
+    function isOptionalStringArray(data, key, maxItems) {
+      return !(key in data) || isValidStringArray(data, key, maxItems);
+    }
+
+    // ------------------------------------------------------------------
+    // Entity Validation Blueprints
+    // ------------------------------------------------------------------
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['email', 'grantedAt']) &&
+        data.keys().hasOnly(['email', 'grantedAt']) &&
+        isValidString(data.email, 3, 160) &&
+        data.grantedAt is timestamp;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'email', 'phone', 'photoURL', 'role', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        isValidString(data.displayName, 1, 100) &&
+        isValidString(data.email, 3, 160) &&
+        isOptionalString(data, 'phone', 30) &&
+        isOptionalString(data, 'photoURL', 1000) &&
+        data.role in ['customer', 'artist', 'parent', 'student'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidArtistProfile(data) {
+      return data.keys().hasAll([
+          'ownerId', 'slug', 'name', 'location', 'bio', 'experienceYears',
+          'specializations', 'onlineTeaching', 'offlineTeaching', 'verified',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'slug', 'name', 'location', 'headline', 'bio',
+          'experienceYears', 'specializations', 'skills', 'workshopsOffered',
+          'onlineTeaching', 'offlineTeaching', 'website', 'instagram',
+          'introVideoUrl', 'palette', 'artMotif', 'verified', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        isValidSlug(data.slug) &&
+        isValidString(data.name, 2, 100) &&
+        isValidString(data.location, 1, 120) &&
+        isOptionalString(data, 'headline', 160) &&
+        isValidString(data.bio, 10, 2000) &&
+        data.experienceYears is int && data.experienceYears >= 0 && data.experienceYears <= 80 &&
+        isValidStringArray(data, 'specializations', 10) &&
+        isOptionalStringArray(data, 'skills', 12) &&
+        isOptionalStringArray(data, 'workshopsOffered', 10) &&
+        data.onlineTeaching is bool &&
+        data.offlineTeaching is bool &&
+        isOptionalString(data, 'website', 400) &&
+        isOptionalString(data, 'instagram', 200) &&
+        isOptionalString(data, 'introVideoUrl', 400) &&
+        isOptionalString(data, 'palette', 40) &&
+        isOptionalString(data, 'artMotif', 40) &&
+        data.verified is bool &&
+        data.status in ['pending', 'approved', 'rejected', 'suspended'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidArtistApplication(data) {
+      return data.keys().hasAll(['ownerId', 'artistId', 'fullName', 'email', 'phone', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'artistId', 'fullName', 'email', 'phone', 'notes', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.ownerId) &&
+        isValidId(data.artistId) &&
+        isValidString(data.fullName, 2, 100) &&
+        isValidString(data.email, 3, 160) &&
+        isValidString(data.phone, 5, 30) &&
+        isOptionalString(data, 'notes', 1500) &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidArtwork(data) {
+      return data.keys().hasAll([
+          'ownerId', 'artistId', 'artistName', 'title', 'category', 'medium',
+          'dimensions', 'price', 'currency', 'available', 'description',
+          'artMotif', 'palette', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'ownerId', 'artistId', 'artistName', 'title', 'category', 'medium',
+          'dimensions', 'collectionName', 'price', 'currency', 'available',
+          'description', 'artMotif', 'palette', 'imageUrl', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.ownerId) &&
+        isValidId(data.artistId) &&
+        isValidString(data.artistName, 1, 100) &&
+        isValidString(data.title, 1, 140) &&
+        isValidString(data.category, 1, 60) &&
+        isValidString(data.medium, 1, 120) &&
+        isValidString(data.dimensions, 1, 80) &&
+        isOptionalString(data, 'collectionName', 100) &&
+        data.price is number && data.price >= 0 && data.price <= 10000000 &&
+        data.currency in ['USD', 'INR', 'EUR', 'GBP'] &&
+        data.available is bool &&
+        isValidString(data.description, 1, 1500) &&
+        isValidString(data.artMotif, 1, 40) &&
+        isValidString(data.palette, 1, 40) &&
+        isOptionalString(data, 'imageUrl', 2000) &&
+        data.status in ['pending', 'approved', 'hidden'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWorkshop(data) {
+      return data.keys().hasAll([
+          'instructorId', 'instructorName', 'title', 'category', 'description',
+          'dateStr', 'startTime', 'endTime', 'venue', 'format', 'ageGroup',
+          'skillLevel', 'price', 'currency', 'capacity', 'bookedSeats',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'instructorId', 'instructorName', 'title', 'category', 'description',
+          'dateStr', 'startTime', 'endTime', 'venue', 'format', 'ageGroup',
+          'skillLevel', 'materials', 'price', 'currency', 'capacity',
+          'bookedSeats', 'cancellationPolicy', 'artMotif', 'palette',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.instructorId) &&
+        isValidString(data.instructorName, 1, 100) &&
+        isValidString(data.title, 2, 140) &&
+        isValidString(data.category, 1, 60) &&
+        isValidString(data.description, 5, 2000) &&
+        isValidString(data.dateStr, 4, 40) &&
+        isValidString(data.startTime, 2, 20) &&
+        isValidString(data.endTime, 2, 20) &&
+        isValidString(data.venue, 2, 180) &&
+        data.format in ['online', 'offline', 'hybrid'] &&
+        isValidString(data.ageGroup, 1, 60) &&
+        data.skillLevel in ['All Levels', 'Beginner', 'Intermediate', 'Advanced'] &&
+        isOptionalString(data, 'materials', 600) &&
+        data.price is number && data.price >= 0 && data.price <= 1000000 &&
+        data.currency in ['USD', 'INR', 'EUR', 'GBP'] &&
+        data.capacity is int && data.capacity >= 1 && data.capacity <= 500 &&
+        data.bookedSeats is int && data.bookedSeats >= 0 && data.bookedSeats <= data.capacity &&
+        isOptionalString(data, 'cancellationPolicy', 500) &&
+        isOptionalString(data, 'artMotif', 40) &&
+        isOptionalString(data, 'palette', 40) &&
+        data.status in ['pending', 'published', 'cancelled'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll([
+          'userId', 'workshopId', 'workshopTitle', 'instructorId', 'dateStr',
+          'participantsCount', 'participantName', 'participantEmail',
+          'totalAmount', 'currency', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'workshopId', 'workshopTitle', 'instructorId', 'dateStr',
+          'participantsCount', 'participantName', 'participantEmail',
+          'participantPhone', 'couponCode', 'totalAmount', 'currency',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.userId) &&
+        isValidId(data.workshopId) &&
+        isValidString(data.workshopTitle, 1, 140) &&
+        isValidId(data.instructorId) &&
+        isValidString(data.dateStr, 4, 40) &&
+        data.participantsCount is int && data.participantsCount >= 1 && data.participantsCount <= 20 &&
+        isValidString(data.participantName, 1, 120) &&
+        isValidString(data.participantEmail, 3, 160) &&
+        isOptionalString(data, 'participantPhone', 30) &&
+        isOptionalString(data, 'couponCode', 40) &&
+        data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 5000000 &&
+        data.currency in ['USD', 'INR', 'EUR', 'GBP'] &&
+        data.status in ['pending_payment', 'confirmed', 'cancelled', 'refund_requested', 'refunded'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCourse(data) {
+      return data.keys().hasAll([
+          'instructorId', 'instructorName', 'title', 'category', 'description',
+          'lessonsCount', 'durationLabel', 'difficulty', 'price', 'currency',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'instructorId', 'instructorName', 'title', 'category', 'description',
+          'outcomes', 'lessonsCount', 'durationLabel', 'difficulty', 'price',
+          'currency', 'liveSchedule', 'artMotif', 'palette', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.instructorId) &&
+        isValidString(data.instructorName, 1, 100) &&
+        isValidString(data.title, 2, 140) &&
+        isValidString(data.category, 1, 60) &&
+        isValidString(data.description, 5, 2000) &&
+        isOptionalStringArray(data, 'outcomes', 8) &&
+        data.lessonsCount is int && data.lessonsCount >= 1 && data.lessonsCount <= 200 &&
+        isValidString(data.durationLabel, 1, 40) &&
+        data.difficulty in ['Beginner', 'Intermediate', 'Advanced', 'All Levels'] &&
+        data.price is number && data.price >= 0 && data.price <= 1000000 &&
+        data.currency in ['USD', 'INR', 'EUR', 'GBP'] &&
+        isOptionalString(data, 'liveSchedule', 120) &&
+        isOptionalString(data, 'artMotif', 40) &&
+        isOptionalString(data, 'palette', 40) &&
+        data.status in ['pending', 'published', 'archived'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidEnrollment(data) {
+      return data.keys().hasAll([
+          'userId', 'courseId', 'courseTitle', 'completedLessons',
+          'progressPercent', 'certificateIssued', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'courseId', 'courseTitle', 'completedLessons',
+          'progressPercent', 'certificateIssued', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.userId) &&
+        isValidId(data.courseId) &&
+        isValidString(data.courseTitle, 1, 140) &&
+        isValidStringArray(data, 'completedLessons', 50) &&
+        data.progressPercent is int && data.progressPercent >= 0 && data.progressPercent <= 100 &&
+        data.certificateIssued is bool &&
+        data.status in ['active', 'completed'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidKidsEntry(data) {
+      return data.keys().hasAll([
+          'guardianUid', 'childFirstName', 'ageBand', 'title',
+          'parentalConsent', 'artMotif', 'palette', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'guardianUid', 'childFirstName', 'ageBand', 'title', 'challengeName',
+          'parentalConsent', 'artMotif', 'palette', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.guardianUid) &&
+        isValidString(data.childFirstName, 1, 40) &&
+        data.ageBand in ['4-6', '7-9', '10-12', '13-15'] &&
+        isValidString(data.title, 1, 120) &&
+        isOptionalString(data, 'challengeName', 120) &&
+        data.parentalConsent == true &&
+        isValidString(data.artMotif, 1, 40) &&
+        isValidString(data.palette, 1, 40) &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll(['userId', 'serviceType', 'name', 'email', 'notes', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'userId', 'serviceType', 'targetId', 'name', 'email', 'phone',
+          'eventDate', 'location', 'guestCount', 'budgetRange', 'notes',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.userId) &&
+        isValidString(data.serviceType, 1, 80) &&
+        isOptionalString(data, 'targetId', 128) &&
+        isValidString(data.name, 1, 120) &&
+        isValidString(data.email, 3, 160) &&
+        isOptionalString(data, 'phone', 30) &&
+        isOptionalString(data, 'eventDate', 40) &&
+        isOptionalString(data, 'location', 160) &&
+        (!('guestCount' in data) || (data.guestCount is int && data.guestCount >= 1 && data.guestCount <= 5000)) &&
+        isOptionalString(data, 'budgetRange', 60) &&
+        isValidString(data.notes, 3, 2000) &&
+        data.status in ['new', 'quoted', 'booked', 'closed'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['userId', 'userName', 'targetType', 'targetId', 'rating', 'comment', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'userName', 'targetType', 'targetId', 'rating', 'comment', 'status', 'createdAt']) &&
+        isValidId(data.userId) &&
+        isValidString(data.userName, 1, 100) &&
+        data.targetType in ['artist', 'workshop', 'course'] &&
+        isValidId(data.targetId) &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        isValidString(data.comment, 3, 1000) &&
+        data.status in ['published', 'hidden'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCoupon(data) {
+      return data.keys().hasAll(['code', 'percentOff', 'active', 'updatedAt']) &&
+        data.keys().hasOnly(['code', 'percentOff', 'active', 'description', 'updatedAt']) &&
+        isValidString(data.code, 2, 30) &&
+        data.percentOff is int && data.percentOff >= 1 && data.percentOff <= 90 &&
+        data.active is bool &&
+        isOptionalString(data, 'description', 200) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll(['userId', 'name', 'email', 'subject', 'message', 'type', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'name', 'email', 'subject', 'message', 'type', 'status', 'createdAt']) &&
+        isValidId(data.userId) &&
+        isValidString(data.name, 1, 120) &&
+        isValidString(data.email, 3, 160) &&
+        isValidString(data.subject, 1, 160) &&
+        isValidString(data.message, 2, 2000) &&
+        data.type in ['contact', 'waitlist'] &&
+        data.status in ['new', 'resolved'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSavedItem(data) {
+      return data.keys().hasAll(['userId', 'targetType', 'targetId', 'title', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'targetType', 'targetId', 'title', 'subtitle', 'createdAt']) &&
+        isValidId(data.userId) &&
+        data.targetType in ['artist', 'artwork', 'workshop', 'course'] &&
+        isValidId(data.targetId) &&
+        isValidString(data.title, 1, 140) &&
+        isOptionalString(data, 'subtitle', 160) &&
+        data.createdAt is timestamp;
+    }
+
+    // ------------------------------------------------------------------
+    // Collection Rules
+    // ------------------------------------------------------------------
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(adminId) && isAdmin() && isValidAdminRecord(incoming());
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isVerifiedUser() && isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isVerifiedUser() && isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'photoURL', 'role', 'updatedAt']))
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /artists/{artistId} {
+      allow get: if isValidId(artistId) && (
+        existing().status == 'approved' ||
+        isOwner(existing().ownerId) ||
+        isAdmin()
+      );
+      allow list: if existing().status == 'approved' ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isValidId(artistId) && isVerifiedUser() && isValidArtistProfile(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (incoming().verified == false && incoming().status == 'pending')
+        );
+      allow update: if isValidId(artistId) && isVerifiedUser() && isValidArtistProfile(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(existing().ownerId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'location', 'headline', 'bio', 'experienceYears',
+            'specializations', 'skills', 'workshopsOffered', 'onlineTeaching',
+            'offlineTeaching', 'website', 'instagram', 'introVideoUrl',
+            'palette', 'artMotif', 'updatedAt'
+          ]))
+        );
+      allow delete: if isValidId(artistId) && (isAdmin() || isOwner(existing().ownerId));
+    }
+
+    match /artistApplications/{appId} {
+      allow get: if isValidId(appId) && (isOwner(existing().ownerId) || isAdmin());
+      allow list: if (isSignedIn() && existing().ownerId == request.auth.uid) || isAdmin();
+      allow create: if isValidId(appId) && isVerifiedUser() && isValidArtistApplication(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(appId) && isAdmin() && isValidArtistApplication(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+      allow delete: if isValidId(appId) && isAdmin();
+    }
+
+    match /artworks/{artworkId} {
+      allow get: if isValidId(artworkId) && (
+        existing().status == 'approved' ||
+        isOwner(existing().ownerId) ||
+        isAdmin()
+      );
+      allow list: if existing().status == 'approved' ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isValidId(artworkId) && isVerifiedUser() && isValidArtwork(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || incoming().status == 'pending'
+        );
+      allow update: if isValidId(artworkId) && isVerifiedUser() && isValidArtwork(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(existing().ownerId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'category', 'medium', 'dimensions', 'collectionName',
+            'price', 'currency', 'available', 'description', 'artMotif',
+            'palette', 'imageUrl', 'updatedAt'
+          ]))
+        );
+      allow delete: if isValidId(artworkId) && (isAdmin() || isOwner(existing().ownerId));
+    }
+
+    match /workshops/{workshopId} {
+      allow get: if isValidId(workshopId) && (
+        existing().status == 'published' ||
+        isOwner(existing().instructorId) ||
+        isAdmin()
+      );
+      allow list: if existing().status == 'published' ||
+        (isSignedIn() && existing().instructorId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isValidId(workshopId) && isVerifiedUser() && isValidWorkshop(incoming()) &&
+        incoming().instructorId == request.auth.uid &&
+        incoming().bookedSeats == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || incoming().status == 'pending'
+        );
+      allow update: if isValidId(workshopId) && isVerifiedUser() && isValidWorkshop(incoming()) &&
+        incoming().instructorId == existing().instructorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(existing().instructorId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'category', 'description', 'dateStr', 'startTime', 'endTime',
+            'venue', 'format', 'ageGroup', 'skillLevel', 'materials', 'price',
+            'currency', 'capacity', 'cancellationPolicy', 'artMotif', 'palette', 'updatedAt'
+          ])) ||
+          (
+            existing().status == 'published' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['bookedSeats', 'updatedAt']) &&
+            incoming().bookedSeats > existing().bookedSeats &&
+            incoming().bookedSeats <= existing().capacity &&
+            incoming().bookedSeats - existing().bookedSeats <= 20
+          )
+        );
+      allow delete: if isValidId(workshopId) && isAdmin();
+    }
+
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && (
+        isOwner(existing().userId) ||
+        isOwner(existing().instructorId) ||
+        isAdmin()
+      );
+      allow list: if (isSignedIn() && (
+        existing().userId == request.auth.uid ||
+        existing().instructorId == request.auth.uid
+      )) || isAdmin();
+      allow create: if isValidId(bookingId) && isVerifiedUser() && isValidBooking(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'pending_payment' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/workshops/$(incoming().workshopId));
+      allow update: if isValidId(bookingId) && isVerifiedUser() && isValidBooking(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().workshopId == existing().workshopId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (
+            isOwner(existing().userId) &&
+            !(existing().status in ['cancelled', 'refunded']) &&
+            incoming().status in ['cancelled', 'refund_requested'] &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(bookingId) && isAdmin();
+    }
+
+    match /courses/{courseId} {
+      allow get: if isValidId(courseId) && (
+        existing().status == 'published' ||
+        isOwner(existing().instructorId) ||
+        isAdmin()
+      );
+      allow list: if existing().status == 'published' ||
+        (isSignedIn() && existing().instructorId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isValidId(courseId) && isVerifiedUser() && isValidCourse(incoming()) &&
+        incoming().instructorId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || incoming().status == 'pending'
+        );
+      allow update: if isValidId(courseId) && isVerifiedUser() && isValidCourse(incoming()) &&
+        incoming().instructorId == existing().instructorId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(existing().instructorId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'category', 'description', 'outcomes', 'lessonsCount',
+            'durationLabel', 'difficulty', 'price', 'currency', 'liveSchedule',
+            'artMotif', 'palette', 'updatedAt'
+          ]))
+        );
+      allow delete: if isValidId(courseId) && isAdmin();
+    }
+
+    match /enrollments/{enrollmentId} {
+      allow get: if isValidId(enrollmentId) && (isOwner(existing().userId) || isAdmin());
+      allow list: if (isSignedIn() && existing().userId == request.auth.uid) || isAdmin();
+      allow create: if isValidId(enrollmentId) && isVerifiedUser() && isValidEnrollment(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().progressPercent == 0 &&
+        incoming().certificateIssued == false &&
+        incoming().status == 'active' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(enrollmentId) && isVerifiedUser() && isValidEnrollment(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().courseId == existing().courseId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          (isOwner(existing().userId) && incoming().diff(existing()).affectedKeys().hasOnly([
+            'completedLessons', 'progressPercent', 'certificateIssued', 'status', 'updatedAt'
+          ]))
+        );
+      allow delete: if isValidId(enrollmentId) && isAdmin();
+    }
+
+    match /kidsEntries/{entryId} {
+      allow get: if isValidId(entryId) && (
+        existing().status == 'approved' ||
+        isOwner(existing().guardianUid) ||
+        isAdmin()
+      );
+      allow list: if existing().status == 'approved' ||
+        (isSignedIn() && existing().guardianUid == request.auth.uid) ||
+        isAdmin();
+      allow create: if isValidId(entryId) && isVerifiedUser() && isValidKidsEntry(incoming()) &&
+        incoming().guardianUid == request.auth.uid &&
+        incoming().parentalConsent == true &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || incoming().status == 'pending'
+        );
+      allow update: if isValidId(entryId) && isAdmin() && isValidKidsEntry(incoming()) &&
+        incoming().guardianUid == existing().guardianUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(entryId) && (isAdmin() || isOwner(existing().guardianUid));
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && (isOwner(existing().userId) || isAdmin());
+      allow list: if (isSignedIn() && existing().userId == request.auth.uid) || isAdmin();
+      allow create: if isValidId(inquiryId) && isVerifiedUser() && isValidInquiry(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(inquiryId) && isAdmin() && isValidInquiry(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt']);
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (
+        existing().status == 'published' ||
+        isOwner(existing().userId) ||
+        isAdmin()
+      );
+      allow list: if existing().status == 'published' ||
+        (isSignedIn() && existing().userId == request.auth.uid) ||
+        isAdmin();
+      allow create: if isValidId(reviewId) && isVerifiedUser() && isValidReview(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'published' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(reviewId) && isAdmin() && isValidReview(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(reviewId) && (isAdmin() || isOwner(existing().userId));
+    }
+
+    match /coupons/{couponId} {
+      allow get: if isValidId(couponId) && isSignedIn();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(couponId) && isAdmin() && isValidCoupon(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(couponId) && isAdmin();
+    }
+
+    match /messages/{messageId} {
+      allow get: if isValidId(messageId) && (isOwner(existing().userId) || isAdmin());
+      allow list: if (isSignedIn() && existing().userId == request.auth.uid) || isAdmin();
+      allow create: if isValidId(messageId) && isVerifiedUser() && isValidMessage(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time;
+      allow update: if isValidId(messageId) && isAdmin() && isValidMessage(incoming()) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isValidId(messageId) && isAdmin();
+    }
+
+    match /savedItems/{saveId} {
+      allow get: if isValidId(saveId) && isOwner(existing().userId);
+      allow list: if isSignedIn() && existing().userId == request.auth.uid;
+      allow create: if isValidId(saveId) && isVerifiedUser() && isValidSavedItem(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow delete: if isValidId(saveId) && isOwner(existing().userId);
+    }
+  }
+}

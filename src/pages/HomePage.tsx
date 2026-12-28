@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Palette, ShieldCheck } from 'lucide-react';
 import type { ArtistProfile, ArtworkItem, CourseItem, PageRoute, WorkshopItem } from '../lib/types';
 import { ArtCanvas } from '../components/ArtCanvas';
+import { InteractiveCanvas } from '../components/InteractiveCanvas';
+import { ArtMatcher } from '../components/ArtMatcher';
 import { CARICATURE_PACKAGES, GALLERY_CATEGORIES } from '../data/showcaseCatalog';
 import { formatMoney } from '../lib/validation';
 
@@ -27,6 +29,18 @@ export const HomePage: React.FC<HomePageProps> = ({
   navigate,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [canvasAnalysisInput, setCanvasAnalysisInput] = useState<{
+    dataUrl: string;
+    mimeType: string;
+    seq: number;
+  } | null>(null);
+
+  const handleCanvasAnalyze = (dataUrl: string, mimeType: string) => {
+    setCanvasAnalysisInput((prev) => ({ dataUrl, mimeType, seq: (prev?.seq || 0) + 1 }));
+    setTimeout(() => {
+      document.getElementById('ai-art-matcher')?.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
+  };
 
   const filteredArt = useMemo(() => {
     const list =
@@ -264,6 +278,51 @@ export const HomePage: React.FC<HomePageProps> = ({
             </motion.button>
           ))}
         </div>
+      </section>
+
+      {/* Interactive Digital Sketching & Painting Studio */}
+      <section id="interactive-canvas" className="bg-[#EFEAE0]/60 border-y border-[#E3DACB] py-20">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="text-xs font-medium tracking-[0.12em] text-[#713B42] mb-2">
+                Live Studio Canvas
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#1C1917]">
+                Paint Directly in the Cave
+              </h2>
+            </div>
+            <p className="text-sm text-[#57534E] max-w-md">
+              Choose acrylic, watercolour wash, charcoal, ink nib, or palette knife — then send your
+              sketch straight to our curator matcher below.
+            </p>
+          </div>
+          <InteractiveCanvas onSendToAnalyzer={handleCanvasAnalyze} />
+        </div>
+      </section>
+
+      {/* AI-Powered Artwork & Style Matcher */}
+      <section id="ai-art-matcher" className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="text-xs font-medium tracking-[0.12em] text-[#713B42] mb-2">
+              Visual Similarity Discovery
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#1C1917]">
+              Find Your Style, Artists &amp; Workshops
+            </h2>
+          </div>
+          <p className="text-sm text-[#57534E] max-w-md">
+            Upload any photo or sketch — or analyze your canvas study — to discover visually aligned
+            Painting Cave disciplines and upcoming sessions.
+          </p>
+        </div>
+        <ArtMatcher
+          artists={artists}
+          workshops={workshops}
+          navigate={navigate}
+          incomingImage={canvasAnalysisInput}
+        />
       </section>
 
       {/* Section 3: Featured Artists */}
@@ -505,34 +564,38 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-            <ArtCanvas
-              motif="kids-constellation"
-              palette="cerulean"
-              alt="Kids constellation starry painting"
-              aspectClass="aspect-[4/3]"
-              showFrame
-            />
-            <ArtCanvas
-              motif="cobalt-waves"
-              palette="cave-gold"
-              alt="Kids dancing river waves painting"
-              aspectClass="aspect-[4/3]"
-              showFrame
-            />
-            <ArtCanvas
-              motif="botanical-wash"
-              palette="forest"
-              alt="Kids secret garden leaf study"
-              aspectClass="aspect-[4/3]"
-              showFrame
-            />
-            <ArtCanvas
-              motif="fluid-terracotta"
-              palette="vermilion"
-              alt="Kids colour splash study"
-              aspectClass="aspect-[4/3]"
-              showFrame
-            />
+            <div className="overflow-hidden border border-[#E3DACB] bg-[#EFEAE0] aspect-[4/3]">
+              <img
+                src="/src/assets/images/atelier_hero_studio_1798482541612.jpg"
+                alt="Young artist painting on a large canvas in sunlit studio"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="overflow-hidden border border-[#E3DACB] bg-[#EFEAE0] aspect-[4/3]">
+              <img
+                src="/src/assets/images/atelier_watercolour_table_1798482543187.jpg"
+                alt="Fine watercolour pans and botanical studies"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="overflow-hidden border border-[#E3DACB] bg-[#EFEAE0] aspect-[4/3]">
+              <img
+                src="/src/assets/images/atelier_intro_hands_1798482542253.jpg"
+                alt="Mixing ochre, burgundy, and sage acrylic paints on ceramic palette"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="overflow-hidden border border-[#E3DACB] bg-[#EFEAE0] aspect-[4/3]">
+              <img
+                src="/src/assets/images/atelier_teen_charcoal_1798482542678.jpg"
+                alt="Teenage art student sketching plaster bust in charcoal"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>

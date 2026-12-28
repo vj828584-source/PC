@@ -15,7 +15,8 @@ import {
 } from './pages/ArtistsAndGalleryPages';
 import { WorkshopDetailPage, WorkshopsPage } from './pages/WorkshopsPages';
 import { CourseDetailPage, CoursesPage } from './pages/CoursesPages';
-import { CaricaturesPage, KidsWorldPage } from './pages/KidsAndLiveArtPages';
+import { CaricaturesPage } from './pages/KidsAndLiveArtPages';
+import { YoungArtistsAtelierPage } from './pages/YoungArtistsAtelierPage';
 import {
   AboutPage,
   AuthPage,
@@ -144,7 +145,15 @@ const AppShell: React.FC = () => {
       case 'course-detail':
         return <CourseDetailPage id={route.id} courses={catalog.courses} navigate={navigate} />;
       case 'kids':
-        return <KidsWorldPage kidsEntries={catalog.kidsEntries} navigate={navigate} />;
+        return (
+          <YoungArtistsAtelierPage
+            kidsEntries={catalog.kidsEntries}
+            artworks={catalog.artworks}
+            artists={catalog.artists}
+            workshops={catalog.workshops}
+            navigate={navigate}
+          />
+        );
       case 'caricatures':
         return <CaricaturesPage />;
       case 'community':

@@ -2,14 +2,22 @@
 
 @theme {
   --font-display: "Fraunces", Georgia, serif;
+  --font-atelier: "Cormorant Garamond", Georgia, serif;
+  --font-manrope: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-paper: #FBF9F5;
+  --color-ivory: #F5F1E9;
   --color-limestone: #F1ECE3;
   --color-parchment: #E3DACB;
   --color-ink: #1C1917;
+  --color-charcoal: #20201E;
   --color-muted: #57534E;
+  --color-burgundy: #713B42;
+  --color-sage: #929B85;
+  --color-gold: #B69A69;
+  --color-terracotta: #B96D51;
   --color-ochre: #C88A16;
   --color-ochre-light: #FDF6E3;
   --color-cerulean: #0E7490;
@@ -30,23 +38,30 @@
     text-wrap: balance;
   }
 
+  .font-atelier {
+    font-family: var(--font-atelier);
+    text-wrap: balance;
+  }
+
+  .font-manrope {
+    font-family: var(--font-manrope);
+  }
+
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cerulean);
+    outline: 2px solid var(--color-burgundy);
     outline-offset: 2px;
   }
 }
 
-/* Subtle archival canvas texture using pure CSS */
 .paper-grain {
-  background-image: radial-gradient(rgba(28, 25, 23, 0.035) 1px, transparent 0);
-  background-size: 22px 22px;
+  background-image: radial-gradient(rgba(28, 25, 23, 0.032) 1px, transparent 0);
+  background-size: 24px 24px;
 }
 
-/* Organic brushstroke underline decoration */
 .brush-underline {
   position: relative;
   display: inline-block;
@@ -59,7 +74,7 @@
   bottom: -0.08em;
   height: 0.14em;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #D99B26 0%, #D94B26 52%, #0E7490 100%);
+  background: linear-gradient(90deg, #B69A69 0%, #B96D51 52%, #713B42 100%);
   opacity: 0.85;
 }
 
